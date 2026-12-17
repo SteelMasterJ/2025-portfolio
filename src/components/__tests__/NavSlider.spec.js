@@ -92,4 +92,18 @@ describe("NavSlider", () => {
 		expect(tabs[1].attributes("tabindex")).toBe("-1");
 		expect(tabs[2].attributes("tabindex")).toBe("-1");
 	});
+
+	it("prefixes tab and aria-controls IDs when idPrefix is provided", () => {
+		const wrapper = mount(NavSlider, {
+			props: {
+				modelValue: "overview",
+				navItems,
+				idPrefix: "profile",
+			},
+		});
+
+		const firstTab = wrapper.find('[role="tab"]');
+		expect(firstTab.attributes("id")).toBe("profile-tab-overview");
+		expect(firstTab.attributes("aria-controls")).toBe("profile-panel-overview");
+	});
 });

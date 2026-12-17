@@ -122,13 +122,15 @@ const contacts = ref([
 	}
 }
 
-.contact-card:hover {
+.contact-card:hover,
+.contact-card:focus-visible {
 	background-color: var(--text-color);
 	transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.contact-card:hover {
+	.contact-card:hover,
+	.contact-card:focus-visible {
 		transform: none;
 	}
 }

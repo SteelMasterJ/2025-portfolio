@@ -8,9 +8,9 @@
 					:ref="(el) => setTabRef(el, index)"
 					type="button"
 					role="tab"
-					:id="`tab-${item.id}`"
+					:id="`${prefix}tab-${item.id}`"
 					:aria-selected="String(modelValue === item.id)"
-					:aria-controls="`panel-${item.id}`"
+					:aria-controls="`${prefix}panel-${item.id}`"
 					:tabindex="modelValue === item.id || (!hasActiveMatch && index === 0) ? 0 : -1"
 					:class="['nav-item', { active: modelValue === item.id }]"
 					@click="selectTab(item.id)"
@@ -39,9 +39,15 @@ const props = defineProps({
 		type: String,
 		default: "Sections",
 	},
+	idPrefix: {
+		type: String,
+		default: "",
+	},
 });
 
 const emit = defineEmits(["update:modelValue"]);
+
+const prefix = computed(() => (props.idPrefix ? `${props.idPrefix}-` : ""));
 
 const hasActiveMatch = computed(() => props.navItems.some((item) => item.id === props.modelValue));
 

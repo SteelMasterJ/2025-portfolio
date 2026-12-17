@@ -15,26 +15,27 @@ describe("AboutView", () => {
 			expect(wrapper.find(`#${controlsId}`).exists()).toBe(true);
 		});
 
-		const overviewPanel = wrapper.find("#panel-overview");
-		const skillsPanel = wrapper.find("#panel-skills");
-		const morePanel = wrapper.find("#panel-more");
+		const overviewPanel = wrapper.find("#about-panel-overview");
+		const skillsPanel = wrapper.find("#about-panel-skills");
+		const morePanel = wrapper.find("#about-panel-more");
 
-		expect(overviewPanel.attributes("aria-labelledby")).toBe("tab-overview");
+		expect(wrapper.find("header.about-page-top").exists()).toBe(true);
+		expect(overviewPanel.attributes("aria-labelledby")).toBe("about-tab-overview");
 		expect(overviewPanel.isVisible()).toBe(true);
 		expect(skillsPanel.isVisible()).toBe(false);
 		expect(morePanel.isVisible()).toBe(false);
 		expect(overviewPanel.text()).toContain("Charlottesville, VA");
 
-		await wrapper.find("#tab-skills").trigger("click");
+		await wrapper.find("#about-tab-skills").trigger("click");
 		expect(overviewPanel.isVisible()).toBe(false);
 		expect(skillsPanel.isVisible()).toBe(true);
-		expect(skillsPanel.attributes("aria-labelledby")).toBe("tab-skills");
+		expect(skillsPanel.attributes("aria-labelledby")).toBe("about-tab-skills");
 		expect(skillsPanel.text()).toContain("My Technical and Creative Skills");
 
-		await wrapper.find("#tab-more").trigger("click");
+		await wrapper.find("#about-tab-more").trigger("click");
 		expect(skillsPanel.isVisible()).toBe(false);
 		expect(morePanel.isVisible()).toBe(true);
-		expect(morePanel.attributes("aria-labelledby")).toBe("tab-more");
+		expect(morePanel.attributes("aria-labelledby")).toBe("about-tab-more");
 		expect(morePanel.text()).toContain("Ranger/Bard");
 
 		const externalLinks = morePanel.findAll('a[target="_blank"]');

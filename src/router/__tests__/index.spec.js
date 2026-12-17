@@ -39,5 +39,7 @@ describe("router and App shell", () => {
 		const main = wrapper.find("main#main-content");
 		expect(main.exists()).toBe(true);
 		expect(main.attributes("tabindex")).toBe("-1");
+
+		wrapper.unmount();
 	});
 });

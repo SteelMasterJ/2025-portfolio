@@ -1,5 +1,5 @@
 <template>
-	<div class="home-page-top">
+	<header class="home-page-top">
 		<h1>
 			hello. i'm <router-link to="/about" class="hover-white-blue-gradient">joey</router-link>
 		</h1>
@@ -10,13 +10,13 @@
 			</li>
 			<li><router-link to="/contact" class="hover-white-blue-gradient">artist.</router-link></li>
 		</ul>
-	</div>
-	<div class="lower-home">
+	</header>
+	<section class="lower-home">
 		<p>
 			I am a web developer, designer, and artist who is passionate about creative solutions that
 			empower all.
 		</p>
-	</div>
+	</section>
 </template>
 
 <style scoped>

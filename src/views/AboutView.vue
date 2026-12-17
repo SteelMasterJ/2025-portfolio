@@ -1,21 +1,22 @@
 <template>
-	<div class="about-page-top">
+	<header class="about-page-top">
 		<h1>joey steel</h1>
 		<h2>front end web developer</h2>
-	</div>
+	</header>
 	<NavSlider
 		v-model="activeComponentID"
 		:nav-items="navItems"
 		aria-label="About sections"
+		id-prefix="about"
 		class="about-nav-slider"
 	/>
 	<div
 		v-for="item in navItems"
 		:key="item.id"
-		:id="`panel-${item.id}`"
+		:id="`about-panel-${item.id}`"
 		v-show="activeComponentID === item.id"
 		role="tabpanel"
-		:aria-labelledby="`tab-${item.id}`"
+		:aria-labelledby="`about-tab-${item.id}`"
 		tabindex="0"
 		class="about-tabpanel"
 	>
