@@ -28,11 +28,11 @@
 	background-color: var(--background-color);
 	background-image: url("../assets/profile-photo.jpg");
 	background-size: cover;
-	background-position: center;
+	background-position: center 25%;
 	background-repeat: no-repeat;
 	min-height: 75vh;
 	display: flex;
-	justify-content: end;
+	justify-content: flex-end;
 	align-items: flex-start;
 	flex-direction: column;
 	border-radius: 1rem 1rem 0 0;
@@ -42,10 +42,22 @@
 
 .home-hero-content {
 	background-color: rgba(0, 0, 0, 0.68);
+	-webkit-backdrop-filter: blur(4px);
 	backdrop-filter: blur(4px);
+	border: 1px solid transparent;
 	border-radius: 0.75rem;
-	padding: clamp(0.85rem, 2.5vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
+	padding: clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 3vw, 1.5rem);
 	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.home-hero-content {
+		background-color: var(--background-color);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
 }
 
 .home-page-top h1 {
@@ -53,6 +65,13 @@
 	line-height: 1.1;
 	margin: 0 0 0.75rem 0;
 	color: var(--text-color);
+}
+
+.home-page-top h1 a {
+	text-decoration: underline;
+	text-decoration-color: var(--primary-color);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.12em;
 }
 
 .home-page-top .nav-links {
@@ -70,6 +89,7 @@
 }
 
 @media (pointer: coarse) {
+	.home-page-top h1 a,
 	.home-page-top .nav-links a {
 		min-height: 44px;
 		display: inline-flex;
