@@ -21,12 +21,13 @@
 
 <style scoped>
 .home-page-top {
-	background-image: url("../assets/profile-photo.jpg");
+	background-color: var(--background-color);
+	background-image:
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.8)),
+		url("../assets/profile-photo.jpg");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-	background-blend-mode: multiply;
-	background-color: rgba(0, 0, 0, 0.4);
 	min-height: 75vh;
 	display: flex;
 	justify-content: end;

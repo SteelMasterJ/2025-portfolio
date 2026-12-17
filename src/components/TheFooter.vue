@@ -18,7 +18,7 @@
 							height="16"
 							class="footer-icon-link"
 						/>
-						linkedin
+						linkedin<span class="sr-only"> (opens in a new tab)</span>
 					</a>
 				</li>
 				<li>
@@ -36,7 +36,7 @@
 							height="16"
 							class="footer-icon-link"
 						/>
-						resume
+						resume<span class="sr-only"> (opens in a new tab)</span>
 					</a>
 				</li>
 				<li>
@@ -64,13 +64,14 @@ const currentYear = new Date().getFullYear();
 <style scoped>
 .footer-bar {
 	width: 100%;
-	z-index: 1000;
 	padding-bottom: 1rem;
 }
 .footer-bar .container {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
+	gap: 0.75rem 1.25rem;
 	max-width: 900px;
 	margin: 0 auto;
 	padding: 0 1rem;
@@ -86,6 +87,8 @@ const currentYear = new Date().getFullYear();
 .footer-bar .container .footer-links {
 	list-style: none;
 	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
 	margin: 0;
 	padding: 0;
 }
@@ -96,10 +99,6 @@ const currentYear = new Date().getFullYear();
 		align-items: center;
 		gap: 0.75rem;
 	}
-}
-
-.footer-bar .container .footer-links li {
-	margin-left: 20px;
 }
 
 .footer-bar .container .footer-links li a {
@@ -115,7 +114,8 @@ const currentYear = new Date().getFullYear();
 	transition: opacity 0.3s ease;
 }
 
-.footer-bar .container .footer-links li:hover .footer-icon-link {
+.footer-bar .container .footer-links li:hover .footer-icon-link,
+.footer-bar .container .footer-links li:focus-within .footer-icon-link {
 	opacity: 0.7;
 }
 
@@ -124,12 +124,6 @@ const currentYear = new Date().getFullYear();
 		min-height: 44px;
 		min-width: 44px;
 		justify-content: center;
-	}
-}
-
-@media (max-width: 425px) {
-	.footer-bar .container .footer-links li {
-		margin-left: 0;
 	}
 }
 </style>

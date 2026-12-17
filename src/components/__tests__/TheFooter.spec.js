@@ -20,14 +20,17 @@ describe("TheFooter", () => {
 		expect(linkedin.attributes("href")).toBe("https://www.linkedin.com/in/joseph-steel-6271a955/");
 		expect(linkedin.attributes("target")).toBe("_blank");
 		expect(linkedin.attributes("rel")).toBe("noopener noreferrer");
+		expect(linkedin.find(".sr-only").text()).toContain("opens in a new tab");
 
 		const resume = links[1];
 		expect(resume.attributes("target")).toBe("_blank");
 		expect(resume.attributes("rel")).toBe("noopener noreferrer");
+		expect(resume.find(".sr-only").text()).toContain("opens in a new tab");
 
 		const email = links[2];
 		expect(email.attributes("href")).toBe("mailto:joseph.steel.iv@gmail.com");
 		expect(email.attributes("target")).toBeUndefined();
+		expect(email.find(".sr-only").exists()).toBe(false);
 
 		const icons = wrapper.findAll("img");
 		expect(icons).toHaveLength(3);

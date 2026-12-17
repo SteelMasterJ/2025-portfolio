@@ -1,5 +1,5 @@
 <template>
-	<div class="lower-about">
+	<div class="overview-content">
 		<p>
 			Based out of Charlottesville, VA, and specializing in Vue.js. I've been working full time in
 			web development for {{ yearsSince2020 }}+ years.
@@ -23,37 +23,17 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
-const yearsSince2020 = computed(() => {
-	const pastDate = new Date("2020-04-01");
-	const now = new Date();
-	const diffInMs = now.getTime() - pastDate.getTime();
-	const years = diffInMs / (1000 * 60 * 60 * 24 * 365.25);
-	return Math.floor(years);
-});
+const pastDate = new Date("2020-04-01");
+const diffInMs = Date.now() - pastDate.getTime();
+const yearsSince2020 = Math.floor(diffInMs / (1000 * 60 * 60 * 24 * 365.25));
 </script>
 
 <style scoped>
-.lower-about {
-	background-color: var(--background-color);
-	background-image: url("../assets/nightsky.jpg");
-	background-size: cover;
-	background-position: center;
-	min-height: 25vh;
-	display: flex;
-	justify-content: center;
-	flex-direction: column;
-	color: var(--text-color);
-	font-size: clamp(1rem, 2.5vw, 1.35rem);
-	padding: clamp(1.25rem, 4vw, 3rem);
-	border-radius: 0 0 1rem 1rem;
-}
-
-.lower-about p:first-child {
+.overview-content p:first-child {
 	margin-top: 0;
 }
 
-.lower-about p:last-child {
+.overview-content p:last-child {
 	margin-bottom: 0;
 }
 </style>

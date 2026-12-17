@@ -1,31 +1,46 @@
 <template>
 	<PageHero title="Coding Projects" subtitle="Just a few case studies and old projects" />
 
-	<div class="projects-grid">
-		<a v-for="project in projects" :key="project.id" :href="project.link" class="project-card">
-			<div class="project-image">
-				<img
-					:src="project.image"
-					:alt="project.title + ' preview'"
-					:width="project.width"
-					:height="project.height"
-					loading="lazy"
-					decoding="async"
-				/>
-			</div>
-			<div class="project-content">
-				<h2>{{ project.title }}</h2>
-				<p>{{ project.description }}</p>
-				<div class="tech-specs">
-					<span v-for="tech in project.tech" :key="tech">{{ tech }}</span>
+	<ul class="projects-grid">
+		<li v-for="project in projects" :key="project.id">
+			<article class="project-card">
+				<div class="project-image">
+					<img
+						:src="project.image"
+						alt=""
+						:width="project.width"
+						:height="project.height"
+						loading="lazy"
+						decoding="async"
+					/>
 				</div>
-			</div>
-		</a>
-	</div>
+				<div class="project-content">
+					<div class="project-details">
+						<h2>
+							<a
+								:href="project.link"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="project-link"
+							>
+								{{ project.title }}<span class="sr-only"> (opens in a new tab)</span>
+							</a>
+						</h2>
+						<p>{{ project.description }}</p>
+						<ul class="tech-specs" aria-label="Technologies used">
+							<li v-for="tech in project.tech" :key="tech">{{ tech }}</li>
+						</ul>
+					</div>
+					<ExternalLinkIcon :size="24" class="project-card-icon" />
+				</div>
+			</article>
+		</li>
+	</ul>
 </template>
 
 <script setup>
 import { ref } from "vue";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.vue";
 import PageHero from "../components/PageHero.vue";
 
 const getImageUrl = (name) => {
@@ -111,22 +126,24 @@ const projects = ref([
 
 <style scoped>
 .projects-grid {
+	list-style: none;
+	padding: 0 0 4rem 0;
+	margin: 2rem 0 0 0;
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 2rem;
-	margin-top: 2rem;
-	padding-bottom: 4rem;
 }
 
 .project-card {
+	position: relative;
 	background-color: var(--background-color);
 	border-radius: 0.75rem;
-	text-decoration: none;
 	color: var(--text-color);
 	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 	transition:
 		transform 0.2s ease,
-		box-shadow 0.2s ease;
+		box-shadow 0.2s ease,
+		background-color 0.2s ease;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
@@ -138,18 +155,31 @@ const projects = ref([
 	}
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-within {
 	transform: translateY(-5px);
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-	background-color: #3b3b3b;
+	background-color: var(--surface-dark-hover);
 }
 
-.project-card:focus-visible {
-	outline-color: var(--primary-color-on-light);
+.project-link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.project-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.project-link:focus-visible {
+	outline-color: var(--primary-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.project-card:hover {
+	.project-card:hover,
+	.project-card:focus-within {
 		transform: none;
 	}
 }
@@ -164,6 +194,7 @@ const projects = ref([
 
 @media (min-width: 768px) {
 	.project-image {
+		flex: 0 0 40%;
 		width: 40%;
 		height: auto;
 		min-height: 250px;
@@ -182,18 +213,28 @@ const projects = ref([
 .project-content {
 	padding: 1.5rem;
 	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.project-details {
+	display: flex;
 	flex-direction: column;
-	flex-grow: 1;
-	background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>');
-	background-repeat: no-repeat;
-	background-position: right 2rem center;
-	padding-right: 5rem;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.project-card-icon {
+	color: var(--text-color);
 }
 
 @media (max-width: 480px) {
 	.project-content {
-		padding: 1.25rem 3.25rem 1.25rem 1.25rem;
-		background-position: right 1rem center;
+		padding: 1.25rem;
+		gap: 0.75rem;
 	}
 }
 
@@ -211,18 +252,21 @@ const projects = ref([
 }
 
 .tech-specs {
+	list-style: none;
+	padding: 0;
+	margin: 0;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 }
 
-.tech-specs span {
+.tech-specs li {
 	background-color: var(--background-color);
 	padding: 0.25rem 0.5rem;
 	border-radius: 0.25rem;
 	font-size: 0.875rem;
 	color: var(--primary-color);
-	border: 1px solid #444;
+	border: 1px solid var(--border-dark);
 	font-weight: 500;
 }
 </style>

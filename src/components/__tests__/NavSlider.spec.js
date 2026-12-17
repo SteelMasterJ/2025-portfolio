@@ -49,7 +49,7 @@ describe("NavSlider", () => {
 		expect(wrapper.emitted("update:modelValue")).toEqual([["skills"]]);
 	});
 
-	it("supports ArrowRight, ArrowLeft, Home, and End keyboard navigation", async () => {
+	it("supports ArrowRight, ArrowLeft, Home, and End keyboard navigation and moves focus", async () => {
 		const wrapper = mount(NavSlider, {
 			props: {
 				modelValue: "overview",
@@ -62,16 +62,34 @@ describe("NavSlider", () => {
 
 		await tabs[0].trigger("keydown", { key: "ArrowRight" });
 		expect(wrapper.emitted("update:modelValue")[0]).toEqual(["skills"]);
+		expect(document.activeElement).toBe(tabs[1].element);
 
 		await tabs[0].trigger("keydown", { key: "ArrowLeft" });
 		expect(wrapper.emitted("update:modelValue")[1]).toEqual(["more"]);
+		expect(document.activeElement).toBe(tabs[2].element);
 
 		await tabs[1].trigger("keydown", { key: "End" });
 		expect(wrapper.emitted("update:modelValue")[2]).toEqual(["more"]);
+		expect(document.activeElement).toBe(tabs[2].element);
 
 		await tabs[2].trigger("keydown", { key: "Home" });
 		expect(wrapper.emitted("update:modelValue")[3]).toEqual(["overview"]);
+		expect(document.activeElement).toBe(tabs[0].element);
 
 		wrapper.unmount();
+	});
+
+	it("keeps the first tab keyboard-focusable when modelValue does not match any item", () => {
+		const wrapper = mount(NavSlider, {
+			props: {
+				modelValue: "nonexistent",
+				navItems,
+			},
+		});
+
+		const tabs = wrapper.findAll('[role="tab"]');
+		expect(tabs[0].attributes("tabindex")).toBe("0");
+		expect(tabs[1].attributes("tabindex")).toBe("-1");
+		expect(tabs[2].attributes("tabindex")).toBe("-1");
 	});
 });

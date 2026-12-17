@@ -6,8 +6,9 @@ import TheFooter from "./components/TheFooter.vue";
 
 <template>
 	<div class="app-shell">
+		<a href="#main-content" class="skip-link">Skip to main content</a>
 		<TheNavbar />
-		<main>
+		<main id="main-content" tabindex="-1">
 			<RouterView />
 		</main>
 		<TheFooter />
@@ -21,7 +22,43 @@ import TheFooter from "./components/TheFooter.vue";
 	--text-color: #fff;
 	--text-lighter: #e7e7e7;
 	--background-color: #333;
+	--surface-dark-hover: #3b3b3b;
+	--border-dark: #8a8a8a;
 	--surface-light: #f4f4f4;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	top: -100%;
+	left: 0.75rem;
+	z-index: 1100;
+	background-color: var(--background-color);
+	color: var(--text-color);
+	padding: 0.75rem 1.25rem;
+	border-radius: 0.5rem;
+	text-decoration: none;
+	font-weight: 600;
+	border: 2px solid var(--primary-color);
+}
+
+.skip-link:focus {
+	top: 0.75rem;
+}
+
+.skip-link:focus-visible {
+	outline-color: var(--primary-color);
 }
 
 a.hover-white-blue-gradient {

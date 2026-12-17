@@ -11,7 +11,7 @@
 					:id="`tab-${item.id}`"
 					:aria-selected="String(modelValue === item.id)"
 					:aria-controls="`panel-${item.id}`"
-					:tabindex="modelValue === item.id ? 0 : -1"
+					:tabindex="modelValue === item.id || (!hasActiveMatch && index === 0) ? 0 : -1"
 					:class="['nav-item', { active: modelValue === item.id }]"
 					@click="selectTab(item.id)"
 					@keydown="handleKeydown($event, index)"
@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUpdate, ref } from "vue";
+import { computed, nextTick, onBeforeUpdate, ref } from "vue";
 
 const props = defineProps({
 	modelValue: {
@@ -42,6 +42,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["update:modelValue"]);
+
+const hasActiveMatch = computed(() => props.navItems.some((item) => item.id === props.modelValue));
 
 const tabRefs = ref([]);
 
@@ -97,13 +99,11 @@ const handleKeydown = async (event, currentIndex) => {
 <style scoped>
 .nav-slider {
 	display: flex;
-	justify-content: center;
 	flex-wrap: nowrap;
 	overflow-x: auto;
 	gap: 0.5rem;
 	padding: 0.5rem;
 	background-color: transparent;
-	margin-top: -4.75em;
 	position: relative;
 	z-index: 10;
 	-webkit-overflow-scrolling: touch;
@@ -113,6 +113,7 @@ const handleKeydown = async (event, currentIndex) => {
 	border-radius: 9999px;
 	display: flex;
 	flex-direction: row;
+	margin-inline: auto;
 }
 .nav-item {
 	margin: 0.5rem 0.7rem;
@@ -142,8 +143,6 @@ const handleKeydown = async (event, currentIndex) => {
 
 @media (max-width: 500px) {
 	.nav-slider {
-		margin-top: 0;
-		margin-bottom: 0;
 		padding: 0.75rem;
 		background-color: var(--background-color);
 	}

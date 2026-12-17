@@ -1,5 +1,5 @@
 <template>
-	<nav class="navbar" aria-label="Primary" @keydown.escape="handleEscape">
+	<nav class="navbar" aria-label="Primary">
 		<div class="container">
 			<div class="nav-header">
 				<router-link to="/" class="logo" @click="closeMenu">joeysteel.com</router-link>
@@ -39,10 +39,12 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 
 const isMenuOpen = ref(false);
 const menuToggleRef = ref(null);
+const route = useRoute();
 
 const toggleMenu = () => {
 	isMenuOpen.value = !isMenuOpen.value;
@@ -52,12 +54,28 @@ const closeMenu = () => {
 	isMenuOpen.value = false;
 };
 
-const handleEscape = () => {
-	if (isMenuOpen.value) {
+const handleKeydown = (event) => {
+	if (event.key === "Escape" && isMenuOpen.value) {
 		closeMenu();
 		menuToggleRef.value?.focus();
 	}
 };
+
+if (route) {
+	watch(() => route.fullPath, closeMenu);
+}
+
+onMounted(() => {
+	if (typeof window !== "undefined") {
+		window.addEventListener("keydown", handleKeydown);
+	}
+});
+
+onUnmounted(() => {
+	if (typeof window !== "undefined") {
+		window.removeEventListener("keydown", handleKeydown);
+	}
+});
 </script>
 
 <style scoped>
@@ -113,7 +131,6 @@ const handleEscape = () => {
 	height: 3px;
 	background-color: var(--text-color);
 	border-radius: 2px;
-	transition: all 0.3s ease;
 }
 
 .navbar .nav-links {

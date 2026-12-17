@@ -79,7 +79,7 @@ const gradientId = useId();
 		radial-gradient(1px 1px at 800px 550px, white, rgba(255, 255, 255, 0)),
 		radial-gradient(2px 2px at 900px 400px, white, rgba(255, 255, 255, 0)),
 		/* Orange Stars */
-		radial-gradient(2px 2px at 75px 200px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
+			radial-gradient(2px 2px at 75px 200px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
 		radial-gradient(3px 3px at 220px 330px, rgba(255, 200, 100, 0.8), rgba(255, 200, 100, 0)),
 		radial-gradient(1.5px 1.5px at 480px 520px, rgba(255, 200, 100, 0.9), rgba(255, 200, 100, 0)),
 		radial-gradient(2.5px 2.5px at 700px 400px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
@@ -88,7 +88,7 @@ const gradientId = useId();
 		radial-gradient(3px 3px at 550px 850px, rgba(255, 200, 100, 0.8), rgba(255, 200, 100, 0)),
 		radial-gradient(1.5px 1.5px at 820px 920px, rgba(255, 200, 100, 0.9), rgba(255, 200, 100, 0)),
 		/* Blue Stars */
-		radial-gradient(2px 2px at 120px 450px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
+			radial-gradient(2px 2px at 120px 450px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
 		radial-gradient(3px 3px at 380px 80px, rgba(130, 210, 255, 0.8), rgba(130, 210, 255, 0)),
 		radial-gradient(1.5px 1.5px at 520px 280px, rgba(130, 210, 255, 0.9), rgba(130, 210, 255, 0)),
 		radial-gradient(2.5px 2.5px at 650px 650px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
@@ -97,7 +97,7 @@ const gradientId = useId();
 		radial-gradient(3px 3px at 450px 700px, rgba(130, 210, 255, 0.8), rgba(130, 210, 255, 0)),
 		radial-gradient(1.5px 1.5px at 720px 120px, rgba(130, 210, 255, 0.9), rgba(130, 210, 255, 0)),
 		/* Additional White Stars for Density */
-		radial-gradient(1px 1px at 180px 40px, white, rgba(255, 255, 255, 0)),
+			radial-gradient(1px 1px at 180px 40px, white, rgba(255, 255, 255, 0)),
 		radial-gradient(1px 1px at 320px 280px, white, rgba(255, 255, 255, 0)),
 		radial-gradient(1.5px 1.5px at 580px 40px, white, rgba(255, 255, 255, 0)),
 		radial-gradient(1px 1px at 740px 320px, white, rgba(255, 255, 255, 0)),
@@ -149,6 +149,5 @@ const gradientId = useId();
 	z-index: 0;
 	transform: rotate(-15deg);
 	pointer-events: none;
-	transition: transform 0.5s ease;
 }
 </style>

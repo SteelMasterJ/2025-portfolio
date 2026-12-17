@@ -8,27 +8,37 @@ const router = createRouter({
 			path: "/",
 			name: "home",
 			component: HomeView,
+			meta: { title: "Home | joeysteel.com" },
 		},
 		{
 			path: "/about",
 			name: "about",
 			component: () => import("../views/AboutView.vue"),
+			meta: { title: "About | joeysteel.com" },
 		},
 		{
 			path: "/projects",
 			name: "projects",
 			component: () => import("../views/ProjectsView.vue"),
+			meta: { title: "Projects | joeysteel.com" },
 		},
 		{
 			path: "/contact",
 			name: "contact",
 			component: () => import("../views/ContactView.vue"),
+			meta: { title: "Contact | joeysteel.com" },
 		},
 		{
 			path: "/:pathMatch(.*)*",
 			redirect: "/",
 		},
 	],
+});
+
+router.afterEach((to) => {
+	if (typeof document !== "undefined") {
+		document.title = to.meta?.title || "joeysteel.com";
+	}
 });
 
 export default router;

@@ -3,30 +3,50 @@ import { mount } from "@vue/test-utils";
 import AboutView from "../AboutView.vue";
 
 describe("AboutView", () => {
-	it("switches tabpanels when selecting NavSlider tabs", async () => {
-		const wrapper = mount(AboutView);
+	it("renders all tabpanels for valid aria-controls IDREFs and toggles visibility", async () => {
+		const wrapper = mount(AboutView, { attachTo: document.body });
 
-		let panel = wrapper.find('[role="tabpanel"]');
-		expect(panel.attributes("id")).toBe("panel-overview");
-		expect(panel.attributes("aria-labelledby")).toBe("tab-overview");
-		expect(panel.text()).toContain("Charlottesville, VA");
+		const tabs = wrapper.findAll('[role="tab"]');
+		const panels = wrapper.findAll('[role="tabpanel"]');
+		expect(panels).toHaveLength(3);
+
+		tabs.forEach((tab) => {
+			const controlsId = tab.attributes("aria-controls");
+			expect(wrapper.find(`#${controlsId}`).exists()).toBe(true);
+		});
+
+		const overviewPanel = wrapper.find("#panel-overview");
+		const skillsPanel = wrapper.find("#panel-skills");
+		const morePanel = wrapper.find("#panel-more");
+
+		expect(overviewPanel.attributes("aria-labelledby")).toBe("tab-overview");
+		expect(overviewPanel.isVisible()).toBe(true);
+		expect(skillsPanel.isVisible()).toBe(false);
+		expect(morePanel.isVisible()).toBe(false);
+		expect(overviewPanel.text()).toContain("Charlottesville, VA");
 
 		await wrapper.find("#tab-skills").trigger("click");
-		panel = wrapper.find('[role="tabpanel"]');
-		expect(panel.attributes("id")).toBe("panel-skills");
-		expect(panel.attributes("aria-labelledby")).toBe("tab-skills");
-		expect(panel.text()).toContain("My Technical and Creative Skills");
+		expect(overviewPanel.isVisible()).toBe(false);
+		expect(skillsPanel.isVisible()).toBe(true);
+		expect(skillsPanel.attributes("aria-labelledby")).toBe("tab-skills");
+		expect(skillsPanel.text()).toContain("My Technical and Creative Skills");
 
 		await wrapper.find("#tab-more").trigger("click");
-		panel = wrapper.find('[role="tabpanel"]');
-		expect(panel.attributes("id")).toBe("panel-more");
-		expect(panel.attributes("aria-labelledby")).toBe("tab-more");
-		expect(panel.text()).toContain("Ranger/Bard");
+		expect(skillsPanel.isVisible()).toBe(false);
+		expect(morePanel.isVisible()).toBe(true);
+		expect(morePanel.attributes("aria-labelledby")).toBe("tab-more");
+		expect(morePanel.text()).toContain("Ranger/Bard");
 
-		const externalLinks = panel.findAll('a[target="_blank"]');
+		const externalLinks = morePanel.findAll('a[target="_blank"]');
 		expect(externalLinks).toHaveLength(2);
 		externalLinks.forEach((link) => {
 			expect(link.attributes("rel")).toBe("noopener noreferrer");
+			expect(link.find(".sr-only").text()).toContain("opens in a new tab");
+			const svg = link.find("svg");
+			expect(svg.exists()).toBe(true);
+			expect(svg.attributes("aria-hidden")).toBe("true");
 		});
+
+		wrapper.unmount();
 	});
 });

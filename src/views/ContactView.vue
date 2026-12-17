@@ -1,25 +1,48 @@
 <template>
 	<PageHero title="Contact" subtitle="A few links and ways to get in touch" />
 
-	<div class="contact-grid">
-		<a
-			v-for="contact in contacts"
-			:key="contact.id"
-			:href="contact.link"
-			:target="contact.external ? '_blank' : undefined"
-			:rel="contact.external ? 'noopener noreferrer' : undefined"
-			class="contact-card"
-		>
-			<div class="contact-info">
-				<h2>{{ contact.title }}</h2>
-				<p>{{ contact.subtitle }}</p>
-			</div>
-		</a>
-	</div>
+	<ul class="contact-grid">
+		<li v-for="contact in contacts" :key="contact.id">
+			<a
+				:href="contact.link"
+				:target="contact.external ? '_blank' : undefined"
+				:rel="contact.external ? 'noopener noreferrer' : undefined"
+				class="contact-card"
+			>
+				<div class="contact-info">
+					<h2>
+						{{ contact.title
+						}}<span v-if="contact.external" class="sr-only"> (opens in a new tab)</span>
+					</h2>
+					<p>{{ contact.subtitle }}</p>
+				</div>
+				<ExternalLinkIcon v-if="contact.external" :size="24" class="contact-icon" />
+				<svg
+					v-else
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+					focusable="false"
+					class="contact-icon"
+				>
+					<rect width="20" height="16" x="2" y="4" rx="2" />
+					<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+				</svg>
+			</a>
+		</li>
+	</ul>
 </template>
 
 <script setup>
 import { ref } from "vue";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.vue";
 import PageHero from "../components/PageHero.vue";
 
 const contacts = ref([
@@ -63,42 +86,39 @@ const contacts = ref([
 
 <style scoped>
 .contact-grid {
+	list-style: none;
+	padding: 0 0 4rem 0;
+	margin: 2rem 0 0 0;
 	display: flex;
 	flex-direction: column;
 	gap: 1.5rem;
-	margin-top: 2rem;
-	padding-bottom: 4rem;
 }
 
 .contact-card {
 	background-color: var(--text-lighter);
 	color: var(--background-color);
-	padding: 1.5rem 5rem 1.5rem 2rem;
+	padding: 1.5rem 2rem;
 	border-radius: 0.75rem;
 	text-decoration: none;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
 	width: 100%;
 	transition:
 		background-color 0.2s ease,
 		transform 0.2s ease;
-	background-repeat: no-repeat;
-	background-position: right 2rem center;
 	box-sizing: border-box;
 }
 
-.contact-card[target="_blank"] {
-	background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>');
-}
-
-.contact-card[href^="mailto:"] {
-	background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>');
+.contact-icon {
+	flex-shrink: 0;
 }
 
 @media (max-width: 480px) {
 	.contact-card {
-		padding: 1.25rem 3.25rem 1.25rem 1.25rem;
-		background-position: right 1rem center;
+		padding: 1.25rem;
 	}
 }
 
@@ -116,6 +136,7 @@ const contacts = ref([
 .contact-info {
 	display: flex;
 	flex-direction: column;
+	min-width: 0;
 }
 
 .contact-info h2 {
