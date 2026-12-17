@@ -1,15 +1,19 @@
 <template>
 	<header class="home-page-top">
-		<h1>
-			hello. i'm <router-link to="/about" class="hover-white-blue-gradient">joey</router-link>
-		</h1>
-		<ul class="nav-links">
-			<li><router-link to="/about" class="hover-white-blue-gradient">developer.</router-link></li>
-			<li>
-				<router-link to="/projects" class="hover-white-blue-gradient">designer.</router-link>
-			</li>
-			<li><router-link to="/contact" class="hover-white-blue-gradient">artist.</router-link></li>
-		</ul>
+		<div class="home-hero-content">
+			<h1>
+				hello. i'm <router-link to="/about" class="hover-white-blue-gradient">joey</router-link>
+			</h1>
+			<ul class="nav-links">
+				<li><router-link to="/about" class="hover-white-blue-gradient">developer.</router-link></li>
+				<li>
+					<router-link to="/projects" class="hover-white-blue-gradient">designer.</router-link>
+				</li>
+				<li>
+					<router-link to="/contact" class="hover-white-blue-gradient">artist.</router-link>
+				</li>
+			</ul>
+		</div>
 	</header>
 	<section class="lower-home">
 		<p>
@@ -22,26 +26,33 @@
 <style scoped>
 .home-page-top {
 	background-color: var(--background-color);
-	background-image:
-		linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.8)),
-		url("../assets/profile-photo.jpg");
+	background-image: url("../assets/profile-photo.jpg");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 	min-height: 75vh;
 	display: flex;
 	justify-content: end;
+	align-items: flex-start;
 	flex-direction: column;
 	border-radius: 1rem 1rem 0 0;
 	padding: clamp(1rem, 3vw, 1.5rem);
 	margin-top: 2rem;
 }
+
+.home-hero-content {
+	background-color: rgba(0, 0, 0, 0.68);
+	backdrop-filter: blur(4px);
+	border-radius: 0.75rem;
+	padding: clamp(0.85rem, 2.5vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
+	max-width: 100%;
+}
+
 .home-page-top h1 {
 	font-size: clamp(2.25rem, 8vw, 5rem);
 	line-height: 1.1;
 	margin: 0 0 0.75rem 0;
 	color: var(--text-color);
-	width: 100%;
 }
 
 .home-page-top .nav-links {
