@@ -16,13 +16,17 @@ const router = createRouter({
 		},
 		{
 			path: "/projects",
-			name: "Projects",
+			name: "projects",
 			component: () => import("../views/ProjectsView.vue"),
 		},
 		{
 			path: "/contact",
-			name: "Contact",
+			name: "contact",
 			component: () => import("../views/ContactView.vue"),
+		},
+		{
+			path: "/:pathMatch(.*)*",
+			redirect: "/",
 		},
 	],
 });

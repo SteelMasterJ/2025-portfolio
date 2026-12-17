@@ -1,42 +1,20 @@
 <template>
-	<div class="projects-page-top">
-		<div class="projects-page-header">
-			<h1>Coding Projects</h1>
-			<h3>Just a few case studies and old projects</h3>
-		</div>
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			width="100"
-			height="100"
-			viewBox="0 0 64 64"
-			fill="none"
-			role="img"
-			aria-label="Coding Portfolio Icon"
-		>
-			<defs>
-				<linearGradient id="portfolio-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-					<stop offset="0%" stop-color="#007CF0" />
-					<stop offset="100%" stop-color="#00DFD8" />
-				</linearGradient>
-			</defs>
-
-			<rect width="64" height="64" rx="32" fill="url(#portfolio-grad)" />
-
-			<g stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M26 22L16 32L26 42" />
-				<path d="M38 22L48 32L38 42" />
-				<path d="M38 16L26 48" />
-			</g>
-		</svg>
-	</div>
+	<PageHero title="Coding Projects" subtitle="Just a few case studies and old projects" />
 
 	<div class="projects-grid">
 		<a v-for="project in projects" :key="project.id" :href="project.link" class="project-card">
 			<div class="project-image">
-				<img :src="project.image" :alt="project.title + ' preview'" />
+				<img
+					:src="project.image"
+					:alt="project.title + ' preview'"
+					:width="project.width"
+					:height="project.height"
+					loading="lazy"
+					decoding="async"
+				/>
 			</div>
 			<div class="project-content">
-				<h4>{{ project.title }}</h4>
+				<h2>{{ project.title }}</h2>
 				<p>{{ project.description }}</p>
 				<div class="tech-specs">
 					<span v-for="tech in project.tech" :key="tech">{{ tech }}</span>
@@ -48,6 +26,7 @@
 
 <script setup>
 import { ref } from "vue";
+import PageHero from "../components/PageHero.vue";
 
 const getImageUrl = (name) => {
 	return new URL(`../assets/${name}`, import.meta.url).href;
@@ -61,7 +40,9 @@ const projects = ref([
 			"The very site you are looking at! A super lightweight, fast, and modern portfolio site built with a focus on clean design, smooth animations, and a modern aesthetic.",
 		tech: ["Vue 3", "Vite", "Vue Router", "CSS3", "HTML5"],
 		link: "https://github.com/SteelMasterJ/2025-portfolio",
-		image: getImageUrl("portfolio.png"),
+		image: getImageUrl("portfolio.jpg"),
+		width: 800,
+		height: 828,
 	},
 	{
 		id: 1,
@@ -80,7 +61,9 @@ const projects = ref([
 			"HTML",
 		],
 		link: "https://github.com/SteelMasterJ/joeysteel2020portfolio",
-		image: getImageUrl("old-portfolio.png"),
+		image: getImageUrl("old-portfolio.jpg"),
+		width: 900,
+		height: 658,
 	},
 	{
 		id: 2,
@@ -99,6 +82,8 @@ const projects = ref([
 		],
 		link: "https://chic-daifuku-5cc84f.netlify.app/",
 		image: getImageUrl("pokedragger.png"),
+		width: 767,
+		height: 625,
 	},
 	{
 		id: 3,
@@ -108,6 +93,8 @@ const projects = ref([
 		tech: ["React", "Redux", "React Router", "Tailwind", "Node.js", "Axios", "Jest", "CSS", "HTML"],
 		link: "https://naughty-lalande-d280d5.netlify.app/",
 		image: getImageUrl("shoppingcartapp.png"),
+		width: 1148,
+		height: 624,
 	},
 	{
 		id: 4,
@@ -116,121 +103,13 @@ const projects = ref([
 		tech: ["React", "Bootstrap", "Node.js", "Axios", "Jest", "CSS", "HTML"],
 		link: "https://agitated-einstein-65437c.netlify.app/",
 		image: getImageUrl("stocknumber.png"),
+		width: 1150,
+		height: 749,
 	},
 ]);
 </script>
 
 <style scoped>
-.projects-page-top {
-	background-color: #333;
-	background-image:
-		/* White Stars */
-		radial-gradient(1px 1px at 25px 35px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 100px 60px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 150px 120px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 200px 150px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(3px 3px at 250px 80px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 300px 50px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2.5px 2.5px at 350px 180px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 400px 250px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(4px 4px at 450px 40px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 500px 100px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 550px 220px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 600px 300px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(3px 3px at 650px 150px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 700px 80px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 750px 250px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 800px 200px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(3.5px 3.5px at 850px 60px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 900px 150px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 950px 280px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 50px 400px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2.5px 2.5px at 200px 500px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 400px 600px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(3px 3px at 600px 450px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 800px 550px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 900px 400px, white, rgba(255, 255, 255, 0)),
-		/* Orange Stars */
-			radial-gradient(2px 2px at 75px 200px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
-		radial-gradient(3px 3px at 220px 330px, rgba(255, 200, 100, 0.8), rgba(255, 200, 100, 0)),
-		radial-gradient(1.5px 1.5px at 480px 520px, rgba(255, 200, 100, 0.9), rgba(255, 200, 100, 0)),
-		radial-gradient(2.5px 2.5px at 700px 400px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
-		radial-gradient(4px 4px at 880px 220px, rgba(255, 200, 100, 0.7), rgba(255, 200, 100, 0)),
-		radial-gradient(2px 2px at 150px 750px, rgba(255, 200, 100, 1), rgba(255, 200, 100, 0)),
-		radial-gradient(3px 3px at 550px 850px, rgba(255, 200, 100, 0.8), rgba(255, 200, 100, 0)),
-		radial-gradient(1.5px 1.5px at 820px 920px, rgba(255, 200, 100, 0.9), rgba(255, 200, 100, 0)),
-		/* Blue Stars */
-			radial-gradient(2px 2px at 120px 450px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
-		radial-gradient(3px 3px at 380px 80px, rgba(130, 210, 255, 0.8), rgba(130, 210, 255, 0)),
-		radial-gradient(1.5px 1.5px at 520px 280px, rgba(130, 210, 255, 0.9), rgba(130, 210, 255, 0)),
-		radial-gradient(2.5px 2.5px at 650px 650px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
-		radial-gradient(4px 4px at 920px 500px, rgba(130, 210, 255, 0.7), rgba(130, 210, 255, 0)),
-		radial-gradient(2px 2px at 280px 900px, rgba(130, 210, 255, 1), rgba(130, 210, 255, 0)),
-		radial-gradient(3px 3px at 450px 700px, rgba(130, 210, 255, 0.8), rgba(130, 210, 255, 0)),
-		radial-gradient(1.5px 1.5px at 720px 120px, rgba(130, 210, 255, 0.9), rgba(130, 210, 255, 0)),
-		/* Additional White Stars for Density */
-			radial-gradient(1px 1px at 180px 40px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 320px 280px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 580px 40px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 740px 320px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 960px 80px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 40px 650px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1.5px 1.5px at 260px 420px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(1px 1px at 500px 750px, white, rgba(255, 255, 255, 0)),
-		radial-gradient(2px 2px at 780px 850px, white, rgba(255, 255, 255, 0));
-	background-repeat: repeat;
-	background-size: 1000px 1000px;
-	min-height: 35vh;
-	display: flex;
-	align-items: center;
-	border-radius: 1rem;
-	padding: 4rem 2rem;
-	margin-top: 2rem;
-	position: relative;
-	overflow: hidden;
-	z-index: 1;
-}
-
-.projects-page-header {
-	text-align: left;
-	color: #fff;
-	z-index: 2;
-}
-
-.projects-page-header h1 {
-	margin: 0 0 0.5rem 0;
-	font-size: 5em;
-}
-
-.projects-page-header h3 {
-	margin: 0;
-	font-weight: 400;
-	font-size: 2.5em;
-	color: #e7e7e7;
-}
-
-.projects-page-top svg {
-	position: absolute;
-	right: -20px;
-	bottom: -20px;
-	width: 400px;
-	height: 400px;
-	opacity: 0.15;
-	z-index: 0;
-	transform: rotate(-15deg);
-	pointer-events: none;
-	transition: transform 0.5s ease;
-}
-
-@media (max-width: 767px) {
-	.projects-page-header h1 {
-		font-size: 3em !important;
-	}
-	.projects-page-header h3 {
-		font-size: 1.8em !important;
-	}
-}
-
 .projects-grid {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -240,10 +119,10 @@ const projects = ref([
 }
 
 .project-card {
-	background-color: #333;
+	background-color: var(--background-color);
 	border-radius: 0.75rem;
 	text-decoration: none;
-	color: #fff;
+	color: var(--text-color);
 	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 	transition:
 		transform 0.2s ease,
@@ -265,11 +144,20 @@ const projects = ref([
 	background-color: #3b3b3b;
 }
 
+.project-card:focus-visible {
+	outline-color: var(--primary-color-on-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-card:hover {
+		transform: none;
+	}
+}
+
 .project-image {
 	width: 100%;
 	height: 250px;
 	background-color: transparent;
-	/* Explicitly round top corners for mobile stack */
 	border-radius: 0.75rem 0.75rem 0 0;
 	overflow: hidden;
 }
@@ -279,7 +167,6 @@ const projects = ref([
 		width: 40%;
 		height: auto;
 		min-height: 250px;
-		/* Specific corners for horizontal layout */
 		border-radius: 0.75rem 0 0 0.75rem;
 	}
 }
@@ -288,7 +175,6 @@ const projects = ref([
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	/* Ensure the image itself respects the container's radius */
 	border-radius: inherit;
 	display: block;
 }
@@ -304,16 +190,23 @@ const projects = ref([
 	padding-right: 5rem;
 }
 
-.project-content h4 {
+@media (max-width: 480px) {
+	.project-content {
+		padding: 1.25rem 3.25rem 1.25rem 1.25rem;
+		background-position: right 1rem center;
+	}
+}
+
+.project-content h2 {
 	margin: 0 0 1rem 0;
 	font-size: 1.5rem;
-	color: #fff;
+	color: var(--text-color);
 }
 
 .project-content p {
 	margin: 0 0 1.5rem 0;
 	line-height: 1.5;
-	color: #e7e7e7;
+	color: var(--text-lighter);
 	flex-grow: 1;
 }
 
@@ -324,11 +217,11 @@ const projects = ref([
 }
 
 .tech-specs span {
-	background-color: #333;
+	background-color: var(--background-color);
 	padding: 0.25rem 0.5rem;
 	border-radius: 0.25rem;
 	font-size: 0.875rem;
-	color: #71d7ff;
+	color: var(--primary-color);
 	border: 1px solid #444;
 	font-weight: 500;
 }

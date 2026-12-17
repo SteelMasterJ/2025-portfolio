@@ -1,51 +1,96 @@
 <template>
 	<div class="nav-slider-component">
-		<nav class="nav-slider">
-			<div class="nav-slider-wrapper">
+		<div class="nav-slider">
+			<div class="nav-slider-wrapper" role="tablist" :aria-label="ariaLabel">
 				<button
-					v-for="item in navItems"
+					v-for="(item, index) in navItems"
 					:key="item.id"
-					@click="setActiveComponent(item.id)"
-					:class="['nav-item', { active: activeComponent === item.id }]"
+					:ref="(el) => setTabRef(el, index)"
+					type="button"
+					role="tab"
+					:id="`tab-${item.id}`"
+					:aria-selected="String(modelValue === item.id)"
+					:aria-controls="`panel-${item.id}`"
+					:tabindex="modelValue === item.id ? 0 : -1"
+					:class="['nav-item', { active: modelValue === item.id }]"
+					@click="selectTab(item.id)"
+					@keydown="handleKeydown($event, index)"
 				>
 					{{ item.name }}
 				</button>
 			</div>
-		</nav>
+		</div>
 	</div>
 </template>
 
-<script>
-import { ref, watchEffect } from "vue";
-export default {
-	props: {
-		navItems: Array,
-		switchActiveComponent: Function,
+<script setup>
+import { nextTick, onBeforeUpdate, ref } from "vue";
+
+const props = defineProps({
+	modelValue: {
+		type: String,
+		required: true,
 	},
-	setup(props) {
-		// The state variable that holds the ID of the currently active component.
-		const activeComponent = ref(null);
-
-		//   Use watchEffect to set the initial value of activeComponent.
-		//    This runs immediately and re-runs if props.navItems changes.
-		watchEffect(() => {
-			if (props.navItems && props.navItems.length > 0) {
-				// Set the initial active component to the ID of the first item
-				activeComponent.value = props.navItems[0].id;
-			}
-		});
-
-		// A method to update the activeComponent state when a nav button is clicked.
-		const setActiveComponent = (id) => {
-			activeComponent.value = id;
-			props.switchActiveComponent(id);
-		};
-
-		return {
-			activeComponent,
-			setActiveComponent,
-		};
+	navItems: {
+		type: Array,
+		default: () => [],
 	},
+	ariaLabel: {
+		type: String,
+		default: "Sections",
+	},
+});
+
+const emit = defineEmits(["update:modelValue"]);
+
+const tabRefs = ref([]);
+
+onBeforeUpdate(() => {
+	tabRefs.value = [];
+});
+
+const setTabRef = (el, index) => {
+	if (el) {
+		tabRefs.value[index] = el;
+	}
+};
+
+const selectTab = (id) => {
+	emit("update:modelValue", id);
+};
+
+const handleKeydown = async (event, currentIndex) => {
+	const count = props.navItems.length;
+	if (count === 0) return;
+
+	let nextIndex = null;
+
+	switch (event.key) {
+		case "ArrowRight":
+		case "ArrowDown":
+			nextIndex = (currentIndex + 1) % count;
+			break;
+		case "ArrowLeft":
+		case "ArrowUp":
+			nextIndex = (currentIndex - 1 + count) % count;
+			break;
+		case "Home":
+			nextIndex = 0;
+			break;
+		case "End":
+			nextIndex = count - 1;
+			break;
+		default:
+			return;
+	}
+
+	event.preventDefault();
+	const nextItem = props.navItems[nextIndex];
+	if (!nextItem) return;
+
+	selectTab(nextItem.id);
+	await nextTick();
+	tabRefs.value[nextIndex]?.focus();
 };
 </script>
 
@@ -59,6 +104,8 @@ export default {
 	padding: 0.5rem;
 	background-color: transparent;
 	margin-top: -4.75em;
+	position: relative;
+	z-index: 10;
 	-webkit-overflow-scrolling: touch;
 }
 .nav-slider-wrapper {
@@ -70,9 +117,13 @@ export default {
 .nav-item {
 	margin: 0.5rem 0.7rem;
 	padding: 0.75rem 1.5rem;
+	min-height: 44px;
 	border-radius: 9999px;
 	cursor: pointer;
-	transition: all 0.4s ease-in-out;
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease,
+		box-shadow 0.3s ease;
 	border: 0;
 	color: var(--background-color);
 	white-space: nowrap;
@@ -91,12 +142,10 @@ export default {
 
 @media (max-width: 500px) {
 	.nav-slider {
-		margin-top: 0rem;
-		padding-left: 1rem;
-		padding-right: 1rem;
-		margin-bottom: -12.5rem;
-		position: relative;
-		z-index: 10;
+		margin-top: 0;
+		margin-bottom: 0;
+		padding: 0.75rem;
+		background-color: var(--background-color);
 	}
 	.nav-slider-wrapper {
 		flex-direction: column;
@@ -107,6 +156,7 @@ export default {
 	.nav-item {
 		margin: 0.25rem 0;
 		width: 100%;
+		white-space: normal;
 	}
 }
 </style>

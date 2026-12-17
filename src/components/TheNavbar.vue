@@ -1,15 +1,23 @@
 <template>
-	<nav class="navbar">
+	<nav class="navbar" aria-label="Primary" @keydown.escape="handleEscape">
 		<div class="container">
 			<div class="nav-header">
-				<router-link to="/" class="logo">joeysteel.com</router-link>
-				<button class="menu-toggle" @click="toggleMenu" aria-label="Toggle navigation menu">
-					<span class="hamburger"></span>
-					<span class="hamburger"></span>
-					<span class="hamburger"></span>
+				<router-link to="/" class="logo" @click="closeMenu">joeysteel.com</router-link>
+				<button
+					ref="menuToggleRef"
+					type="button"
+					class="menu-toggle"
+					@click="toggleMenu"
+					:aria-expanded="String(isMenuOpen)"
+					aria-controls="primary-nav-links"
+					aria-label="Toggle navigation menu"
+				>
+					<span class="hamburger" aria-hidden="true"></span>
+					<span class="hamburger" aria-hidden="true"></span>
+					<span class="hamburger" aria-hidden="true"></span>
 				</button>
 			</div>
-			<ul class="nav-links" :class="{ 'is-open': isMenuOpen }">
+			<ul id="primary-nav-links" class="nav-links" :class="{ 'is-open': isMenuOpen }">
 				<li>
 					<router-link to="/about" class="hover-white-blue-gradient" @click="closeMenu"
 						>about</router-link
@@ -34,6 +42,7 @@
 import { ref } from "vue";
 
 const isMenuOpen = ref(false);
+const menuToggleRef = ref(null);
 
 const toggleMenu = () => {
 	isMenuOpen.value = !isMenuOpen.value;
@@ -42,11 +51,17 @@ const toggleMenu = () => {
 const closeMenu = () => {
 	isMenuOpen.value = false;
 };
+
+const handleEscape = () => {
+	if (isMenuOpen.value) {
+		closeMenu();
+		menuToggleRef.value?.focus();
+	}
+};
 </script>
 
 <style scoped>
 .navbar {
-	/* Sticky and full-width properties */
 	position: sticky;
 	top: 0;
 	width: 100%;
@@ -61,7 +76,7 @@ const closeMenu = () => {
 	align-items: center;
 	max-width: 900px;
 	margin: 0 auto;
-	padding: 0 1.5rem;
+	padding: 0 clamp(0.75rem, 4vw, 1.5rem);
 }
 .nav-header {
 	display: flex;
@@ -70,11 +85,15 @@ const closeMenu = () => {
 }
 .navbar .logo {
 	color: var(--text-color);
-	font-size: 1.75rem;
+	font-size: clamp(1.35rem, 5vw, 1.75rem);
 	text-decoration: none;
 }
 .navbar .logo:hover {
 	color: var(--text-lighter);
+}
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+	outline-color: var(--primary-color);
 }
 
 .menu-toggle {
@@ -84,6 +103,8 @@ const closeMenu = () => {
 	cursor: pointer;
 	padding: 0.5rem;
 	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 	gap: 5px;
 }
 .hamburger {
@@ -104,6 +125,21 @@ const closeMenu = () => {
 }
 .navbar .nav-links li {
 	margin-left: 20px;
+}
+
+@media (pointer: coarse) {
+	.menu-toggle {
+		min-height: 44px;
+		min-width: 44px;
+	}
+	.navbar .logo,
+	.navbar .nav-links a {
+		min-height: 44px;
+		min-width: 44px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
 }
 
 @media (max-width: 768px) {
