@@ -66,7 +66,7 @@
 	background: linear-gradient(
 		to top,
 		var(--background-color) 0%,
-		rgba(51, 51, 51, 0) 22%
+		color-mix(in srgb, var(--background-color) 0%, transparent) 22%
 	);
 }
 
@@ -104,7 +104,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
 	.home-hero-content {
-		background-color: #1f1f1f;
+		background-color: var(--surface-dark-elevated);
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
 	}
@@ -142,8 +142,8 @@
 			to right,
 			var(--background-color) 0%,
 			var(--background-color) 2%,
-			rgba(51, 51, 51, 0.72) 12%,
-			rgba(51, 51, 51, 0) 26%
+			color-mix(in srgb, var(--background-color) 72%, transparent) 12%,
+			color-mix(in srgb, var(--background-color) 0%, transparent) 26%
 		);
 	}
 

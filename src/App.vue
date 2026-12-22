@@ -22,6 +22,7 @@ import TheFooter from "./components/TheFooter.vue";
 	--text-color: #fff;
 	--text-lighter: #e7e7e7;
 	--background-color: #333;
+	--surface-dark-elevated: #1f1f1f;
 	--surface-dark-hover: #3b3b3b;
 	--border-dark: #8a8a8a;
 	--surface-light: #f4f4f4;
