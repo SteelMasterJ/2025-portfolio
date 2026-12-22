@@ -166,12 +166,15 @@
 
 .home-page-top h1 {
 	font-size: clamp(2rem, 6.5vw, 4.75rem);
-	line-height: 1.1;
+	line-height: 1.25;
 	margin: 0 0 0.75rem 0;
 	color: var(--text-color);
 }
 
 .home-page-top h1 a {
+	display: inline-block;
+	padding: 0 0.05em 0.15em;
+	margin: 0 -0.05em -0.15em;
 	text-decoration: underline;
 	text-decoration-color: var(--primary-color);
 	text-decoration-thickness: 0.08em;
