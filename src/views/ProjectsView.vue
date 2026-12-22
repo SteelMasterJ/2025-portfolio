@@ -5,7 +5,7 @@
 	/>
 
 	<ul class="projects-grid">
-		<li v-for="project in projects" :key="project.id">
+		<li v-for="(project, index) in projects" :key="project.id">
 			<article class="project-card" :class="{ 'project-card--featured': project.featured }">
 				<div class="project-image">
 					<img
@@ -14,7 +14,7 @@
 						:width="project.width"
 						:height="project.height"
 						:style="project.imagePosition ? { objectPosition: project.imagePosition } : undefined"
-						loading="lazy"
+						:loading="index === 0 ? 'eager' : 'lazy'"
 						decoding="async"
 					/>
 				</div>
@@ -83,16 +83,8 @@ const projects = ref([
 		title: "@steelmasterj/js-components",
 		description:
 			"A public, lightweight, WCAG 2.1 AA accessible Vue 3 component library published on npm. Includes 25 tree-shakeable components styled with pure vanilla CSS custom properties, full keyboard navigation, and responsive layouts down to 320px.",
-		tech: [
-			"Vue 3",
-			"npm Package",
-			"Vanilla CSS",
-			"WCAG 2.1 AA",
-			"Vite",
-			"Vitest",
-			"ESM / CJS",
-		],
-		link: "https://www.npmjs.com/package/@steelmasterj/js-components?activeTab=versions",
+		tech: ["Vue 3", "npm Package", "Vanilla CSS", "WCAG 2.1 AA", "Vite", "Vitest", "ESM / CJS"],
+		link: "https://www.npmjs.com/package/@steelmasterj/js-components",
 		image: getImageUrl("js-components.jpg"),
 		imagePosition: "top center",
 		width: 960,
@@ -169,7 +161,7 @@ const projects = ref([
 	padding: 0 0 4rem 0;
 	margin: 2rem 0 0 0;
 	display: grid;
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 2rem;
 }
 
@@ -193,7 +185,7 @@ const projects = ref([
 .project-card--featured {
 	border-color: var(--primary-color);
 	box-shadow:
-		0 4px 18px rgba(113, 215, 255, 0.16),
+		0 4px 18px color-mix(in srgb, var(--primary-color) 16%, transparent),
 		0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
@@ -208,6 +200,13 @@ const projects = ref([
 	transform: translateY(-5px);
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 	background-color: var(--surface-dark-hover);
+}
+
+.project-card--featured:hover,
+.project-card--featured:focus-within {
+	box-shadow:
+		0 8px 24px color-mix(in srgb, var(--primary-color) 24%, transparent),
+		0 10px 20px rgba(0, 0, 0, 0.5);
 }
 
 .project-link {
@@ -309,9 +308,13 @@ const projects = ref([
 }
 
 @media (forced-colors: active) {
-	.project-card--featured,
+	.project-card,
 	.project-badge {
 		border: 1px solid CanvasText;
+	}
+
+	.project-card--featured {
+		border: 2px solid Highlight;
 	}
 }
 
@@ -320,6 +323,7 @@ const projects = ref([
 	line-height: 1.5;
 	color: var(--text-lighter);
 	flex-grow: 1;
+	overflow-wrap: anywhere;
 }
 
 .tech-specs {
@@ -339,5 +343,7 @@ const projects = ref([
 	color: var(--primary-color);
 	border: 1px solid var(--border-dark);
 	font-weight: 500;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 }
 </style>
