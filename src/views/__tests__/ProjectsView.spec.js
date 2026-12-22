@@ -3,7 +3,7 @@ import { mount } from "@vue/test-utils";
 import ProjectsView from "../ProjectsView.vue";
 
 describe("ProjectsView", () => {
-	it("renders semantic project list, external heading links, and lazy-loaded decorative images", () => {
+	it("renders semantic project list, external heading links, featured cards, and decorative images", () => {
 		const wrapper = mount(ProjectsView);
 
 		expect(wrapper.find("h1").text()).toBe("Coding Projects");
@@ -14,9 +14,40 @@ describe("ProjectsView", () => {
 		expect(grid.exists()).toBe(true);
 
 		const cards = grid.findAll("article.project-card");
-		expect(cards.length).toBeGreaterThanOrEqual(5);
+		expect(cards.length).toBe(6);
 
-		cards.forEach((card) => {
+		const titles = cards.map((card) =>
+			card.find("h2 a.project-link").text().replace(" (opens in a new tab)", "").trim(),
+		);
+		expect(titles).toEqual([
+			"SaveOHill.com",
+			"@steelmasterj/js-components",
+			"This Portfolio Site",
+			"Old Portfolio",
+			"Poke Dragger",
+			"Stock Number",
+		]);
+		expect(titles).not.toContain("Shopping Cart App");
+
+		expect(cards[0].classes()).toContain("project-card--featured");
+		expect(cards[0].find("h2 a.project-link").attributes("href")).toBe("https://saveohill.com/");
+		expect(cards[0].find(".project-badge").exists()).toBe(true);
+		expect(cards[0].find("img").attributes("style")).toContain("object-position: top center");
+
+		expect(cards[1].classes()).toContain("project-card--featured");
+		expect(cards[1].find("h2 a.project-link").attributes("href")).toBe(
+			"https://www.npmjs.com/package/@steelmasterj/js-components",
+		);
+		expect(cards[1].find(".project-badge").exists()).toBe(true);
+		expect(cards[1].find("img").attributes("style")).toContain("object-position: top center");
+
+		cards.slice(2).forEach((card) => {
+			expect(card.classes()).not.toContain("project-card--featured");
+			expect(card.find(".project-badge").exists()).toBe(false);
+			expect(card.find("img").attributes("style")).toBeUndefined();
+		});
+
+		cards.forEach((card, index) => {
 			const link = card.find("h2 a.project-link");
 			expect(link.exists()).toBe(true);
 			expect(link.attributes("target")).toBe("_blank");
@@ -25,7 +56,7 @@ describe("ProjectsView", () => {
 
 			const img = card.find("img");
 			expect(img.attributes("alt")).toBe("");
-			expect(img.attributes("loading")).toBe("lazy");
+			expect(img.attributes("loading")).toBe(index === 0 ? "eager" : "lazy");
 			expect(img.attributes("decoding")).toBe("async");
 			expect(Number(img.attributes("width"))).toBeGreaterThan(0);
 			expect(Number(img.attributes("height"))).toBeGreaterThan(0);

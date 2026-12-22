@@ -1,21 +1,26 @@
 <template>
-	<PageHero title="Coding Projects" subtitle="Just a few case studies and old projects" />
+	<PageHero
+		title="Coding Projects"
+		subtitle="Featured builds, open-source work, and past projects"
+	/>
 
 	<ul class="projects-grid">
-		<li v-for="project in projects" :key="project.id">
-			<article class="project-card">
+		<li v-for="(project, index) in projects" :key="project.id">
+			<article class="project-card" :class="{ 'project-card--featured': project.featured }">
 				<div class="project-image">
 					<img
 						:src="project.image"
 						alt=""
 						:width="project.width"
 						:height="project.height"
-						loading="lazy"
+						:style="project.imagePosition ? { objectPosition: project.imagePosition } : undefined"
+						:loading="index === 0 ? 'eager' : 'lazy'"
 						decoding="async"
 					/>
 				</div>
 				<div class="project-content">
 					<div class="project-details">
+						<span v-if="project.badge" class="project-badge">{{ project.badge }}</span>
 						<h2>
 							<a
 								:href="project.link"
@@ -49,7 +54,44 @@ const getImageUrl = (name) => {
 
 const projects = ref([
 	{
-		id: 0,
+		id: "save-ohill",
+		featured: true,
+		badge: "Featured · Latest Build",
+		title: "SaveOHill.com",
+		description:
+			"Community conservation site for the Observatory Hill Preservation Society in Charlottesville, VA. Features an interactive SVG trail network and proposed easement map covering 33 named trails, built with my @steelmasterj/js-components library.",
+		tech: [
+			"Vue 3",
+			"Vite",
+			"Vue Router",
+			"@steelmasterj/js-components",
+			"OpenStreetMap / GeoJSON",
+			"SVG Mapping",
+			"Vitest",
+			"WCAG 2.1 AA",
+		],
+		link: "https://saveohill.com/",
+		image: getImageUrl("save-ohill.jpg"),
+		imagePosition: "top center",
+		width: 960,
+		height: 842,
+	},
+	{
+		id: "js-components",
+		featured: true,
+		badge: "Open Source · npm",
+		title: "@steelmasterj/js-components",
+		description:
+			"A public, lightweight, WCAG 2.1 AA accessible Vue 3 component library published on npm. Includes 25 tree-shakeable components styled with pure vanilla CSS custom properties, full keyboard navigation, and responsive layouts down to 320px.",
+		tech: ["Vue 3", "npm Package", "Vanilla CSS", "WCAG 2.1 AA", "Vite", "Vitest", "ESM / CJS"],
+		link: "https://www.npmjs.com/package/@steelmasterj/js-components",
+		image: getImageUrl("js-components.jpg"),
+		imagePosition: "top center",
+		width: 960,
+		height: 594,
+	},
+	{
+		id: "this-portfolio",
 		title: "This Portfolio Site",
 		description:
 			"The very site you are looking at! A super lightweight, fast, and modern portfolio site built with a focus on clean design, smooth animations, and a modern aesthetic.",
@@ -60,7 +102,7 @@ const projects = ref([
 		height: 828,
 	},
 	{
-		id: 1,
+		id: "old-portfolio",
 		title: "Old Portfolio",
 		description:
 			"A look back at my previous portfolio site. It shows how far I've come in my development journey.",
@@ -81,7 +123,7 @@ const projects = ref([
 		height: 658,
 	},
 	{
-		id: 2,
+		id: "poke-dragger",
 		title: "Poke Dragger",
 		description:
 			"A fun interactive application involving Pokemon data and drag-and-drop functionality.",
@@ -101,18 +143,7 @@ const projects = ref([
 		height: 625,
 	},
 	{
-		id: 3,
-		title: "Shopping Cart App",
-		description:
-			"A fully functional shopping cart experience with state management and product listings.",
-		tech: ["React", "Redux", "React Router", "Tailwind", "Node.js", "Axios", "Jest", "CSS", "HTML"],
-		link: "https://naughty-lalande-d280d5.netlify.app/",
-		image: getImageUrl("shoppingcartapp.png"),
-		width: 1148,
-		height: 624,
-	},
-	{
-		id: 4,
+		id: "stock-number",
 		title: "Stock Number",
 		description: "An application designed for tracking stock levels or numbers efficiently.",
 		tech: ["React", "Bootstrap", "Node.js", "Axios", "Jest", "CSS", "HTML"],
@@ -130,23 +161,32 @@ const projects = ref([
 	padding: 0 0 4rem 0;
 	margin: 2rem 0 0 0;
 	display: grid;
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 2rem;
 }
 
 .project-card {
 	position: relative;
 	background-color: var(--background-color);
+	border: 1px solid transparent;
 	border-radius: 0.75rem;
 	color: var(--text-color);
 	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 	transition:
 		transform 0.2s ease,
 		box-shadow 0.2s ease,
-		background-color 0.2s ease;
+		background-color 0.2s ease,
+		border-color 0.2s ease;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
+}
+
+.project-card--featured {
+	border-color: var(--primary-color);
+	box-shadow:
+		0 4px 18px color-mix(in srgb, var(--primary-color) 16%, transparent),
+		0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 @media (min-width: 768px) {
@@ -160,6 +200,13 @@ const projects = ref([
 	transform: translateY(-5px);
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 	background-color: var(--surface-dark-hover);
+}
+
+.project-card--featured:hover,
+.project-card--featured:focus-within {
+	box-shadow:
+		0 8px 24px color-mix(in srgb, var(--primary-color) 24%, transparent),
+		0 10px 20px rgba(0, 0, 0, 0.5);
 }
 
 .project-link {
@@ -238,10 +285,37 @@ const projects = ref([
 	}
 }
 
+.project-badge {
+	align-self: flex-start;
+	display: inline-block;
+	margin-bottom: 0.65rem;
+	padding: 0.2rem 0.65rem;
+	border-radius: 9999px;
+	background-color: var(--primary-color);
+	color: var(--surface-dark-elevated);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	line-height: 1.3;
+}
+
 .project-content h2 {
 	margin: 0 0 1rem 0;
 	font-size: 1.5rem;
 	color: var(--text-color);
+	overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+	.project-card,
+	.project-badge {
+		border: 1px solid CanvasText;
+	}
+
+	.project-card--featured {
+		border: 2px solid Highlight;
+	}
 }
 
 .project-content p {
@@ -249,6 +323,7 @@ const projects = ref([
 	line-height: 1.5;
 	color: var(--text-lighter);
 	flex-grow: 1;
+	overflow-wrap: anywhere;
 }
 
 .tech-specs {
@@ -268,5 +343,7 @@ const projects = ref([
 	color: var(--primary-color);
 	border: 1px solid var(--border-dark);
 	font-weight: 500;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 }
 </style>
