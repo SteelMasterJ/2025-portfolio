@@ -32,6 +32,24 @@ describe("AboutView", () => {
 		expect(skillsPanel.attributes("aria-labelledby")).toBe("about-tab-skills");
 		expect(skillsPanel.text()).toContain("My Technical and Creative Skills");
 
+		const skillCategories = skillsPanel.findAll(".skill-category h4").map((h) => h.text());
+		expect(skillCategories).toEqual([
+			"Languages",
+			"Frameworks & Libraries",
+			"UI, Design & Accessibility",
+			"Testing & Tools",
+			"AI & Agentic Workflows",
+		]);
+
+		const skillLists = skillsPanel.findAll("ul.skills-list");
+		expect(skillLists).toHaveLength(5);
+		skillLists.forEach((list) => {
+			expect(list.attributes("role")).toBe("list");
+		});
+
+		const skillItems = skillsPanel.findAll(".skills-list li").map((li) => li.text().trim());
+		expect(new Set(skillItems).size).toBe(skillItems.length);
+
 		await wrapper.find("#about-tab-more").trigger("click");
 		expect(skillsPanel.isVisible()).toBe(false);
 		expect(morePanel.isVisible()).toBe(true);

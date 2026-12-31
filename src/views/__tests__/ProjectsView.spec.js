@@ -57,6 +57,9 @@ describe("ProjectsView", () => {
 		expect(cards[3].find(".project-badge").exists()).toBe(true);
 		expect(cards[3].find("img").attributes("style")).toContain("object-position: top center");
 
+		const featuredImages = cards.slice(0, 4).map((card) => card.find("img").attributes("src"));
+		expect(new Set(featuredImages).size).toBe(4);
+
 		cards.slice(4).forEach((card) => {
 			expect(card.classes()).not.toContain("project-card--featured");
 			expect(card.find(".project-badge").exists()).toBe(false);

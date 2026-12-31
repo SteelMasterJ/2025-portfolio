@@ -18,11 +18,7 @@
 				</a>
 			</li>
 			<li>
-				<a
-					href="https://open.spotify.com/artist/4cncWMR1Es6HRLdr2rSW9e"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
+				<a :href="PROFILE_LINKS.spotify" target="_blank" rel="noopener noreferrer">
 					<span>my band slow fix on spotify<span class="sr-only"> (opens in a new tab)</span></span>
 					<ExternalLinkIcon :size="18" />
 				</a>
@@ -33,6 +29,7 @@
 
 <script setup>
 import ExternalLinkIcon from "../components/ExternalLinkIcon.vue";
+import { PROFILE_LINKS } from "../data/links";
 </script>
 
 <style scoped>

@@ -4,7 +4,7 @@
 
 		<section class="skill-category">
 			<h4>Languages</h4>
-			<ul class="skills-list">
+			<ul class="skills-list" role="list">
 				<li>JavaScript (ES6+)</li>
 				<li>TypeScript</li>
 				<li>HTML5</li>
@@ -19,7 +19,7 @@
 
 		<section class="skill-category">
 			<h4>Frameworks &amp; Libraries</h4>
-			<ul class="skills-list">
+			<ul class="skills-list" role="list">
 				<li>Vue (2 &amp; 3)</li>
 				<li>React</li>
 				<li>Angular</li>
@@ -33,7 +33,7 @@
 
 		<section class="skill-category">
 			<h4>UI, Design &amp; Accessibility</h4>
-			<ul class="skills-list">
+			<ul class="skills-list" role="list">
 				<li>Tailwind CSS</li>
 				<li>Vuetify</li>
 				<li>Zero-Dependency UI Libraries</li>
@@ -47,13 +47,12 @@
 
 		<section class="skill-category">
 			<h4>Testing &amp; Tools</h4>
-			<ul class="skills-list">
+			<ul class="skills-list" role="list">
 				<li>Jest</li>
 				<li>Vitest</li>
 				<li>Cypress</li>
 				<li>Playwright</li>
 				<li>axe DevTools</li>
-				<li>Storybook</li>
 				<li>Vite</li>
 				<li>Webpack</li>
 				<li>npm</li>
@@ -65,7 +64,7 @@
 
 		<section class="skill-category">
 			<h4>AI &amp; Agentic Workflows</h4>
-			<ul class="skills-list">
+			<ul class="skills-list" role="list">
 				<li>Local LLMs (LM Studio)</li>
 				<li>RAG Architecture</li>
 				<li>AI Plugin Libraries (Skills, Agents, Hooks)</li>

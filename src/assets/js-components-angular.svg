@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="594" viewBox="0 0 960 594" fill="none">
+  <defs>
+    <linearGradient id="ng-bg" x1="0" y1="0" x2="960" y2="594" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18121c" />
+      <stop offset="55%" stop-color="#281322" />
+      <stop offset="100%" stop-color="#1a1a24" />
+    </linearGradient>
+    <linearGradient id="ng-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f637e3" />
+      <stop offset="100%" stop-color="#dd0031" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="594" fill="url(#ng-bg)" />
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 99H960M0 198H960M0 297H960M0 396H960M0 495H960" />
+    <path d="M160 0V594M320 0V594M480 0V594M640 0V594M800 0V594" />
+  </g>
+
+  <!-- Browser / Playground Frame -->
+  <rect x="64" y="54" width="832" height="486" rx="18" fill="#1e1e28" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" />
+  <rect x="64" y="54" width="832" height="46" rx="18" fill="#272736" />
+  <rect x="64" y="82" width="832" height="18" fill="#272736" />
+  <circle cx="96" cy="77" r="7" fill="#ff5f56" />
+  <circle cx="120" cy="77" r="7" fill="#ffbd2e" />
+  <circle cx="144" cy="77" r="7" fill="#27c93f" />
+  <text x="180" y="82" fill="#c7c7d6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600">@steelmasterj/js-components-angular</text>
+
+  <!-- Angular Shield Emblem -->
+  <g transform="translate(110, 148)">
+    <polygon points="90,0 176,30 162,146 90,186 18,146 4,30" fill="url(#ng-accent)" />
+    <polygon points="90,0 176,30 162,146 90,186" fill="#000000" fill-opacity="0.18" />
+    <path d="M90 34L42 140H62L72 116H108L118 140H138L90 34ZM90 66L102 98H78L90 66Z" fill="#ffffff" />
+  </g>
+
+  <!-- Component Preview Cards -->
+  <g transform="translate(340, 142)">
+    <text x="0" y="28" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="700">Angular 21+ UI Kit</text>
+    <text x="0" y="62" fill="#d0d0e0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19">25 standalone OnPush signal components · Vanilla CSS</text>
+
+    <!-- Mock UI Pills -->
+    <rect x="0" y="92" width="144" height="40" rx="20" fill="url(#ng-accent)" />
+    <text x="72" y="118" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">JsButton</text>
+
+    <rect x="160" y="92" width="152" height="40" rx="20" fill="#2b2b3b" stroke="#f637e3" stroke-width="2" />
+    <text x="236" y="118" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="600">JsTabs</text>
+
+    <rect x="328" y="92" width="166" height="40" rx="20" fill="#2b2b3b" stroke="#8a8aa3" stroke-width="1.5" />
+    <text x="411" y="118" text-anchor="middle" fill="#e5e5f0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">JsModal</text>
+
+    <!-- Mock Input + Alert Card -->
+    <rect x="0" y="156" width="494" height="176" rx="14" fill="#252534" stroke="#ffffff" stroke-opacity="0.12" />
+    <text x="24" y="190" fill="#e5e5f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">&lt;js-input [(value)]="email" label="Email" /&gt;</text>
+    <rect x="24" y="206" width="446" height="42" rx="8" fill="#181822" stroke="#f637e3" stroke-opacity="0.7" stroke-width="1.5" />
+    <text x="40" y="232" fill="#9a9ab0" font-family="system-ui, sans-serif" font-size="15">WCAG 2.1 AA · ControlValueAccessor · Zero CDK</text>
+    <rect x="24" y="266" width="210" height="42" rx="8" fill="#1d3b2c" stroke="#3ddc84" stroke-opacity="0.5" />
+    <text x="42" y="292" fill="#a8f5c8" font-family="system-ui, sans-serif" font-size="15" font-weight="600">✓ 320px Responsive</text>
+    <rect x="250" y="266" width="220" height="42" rx="8" fill="#3b1d2e" stroke="#f637e3" stroke-opacity="0.5" />
+    <text x="268" y="292" fill="#ffb8f4" font-family="system-ui, sans-serif" font-size="15" font-weight="600">⚡ Signal Inputs</text>
+  </g>
+</svg>

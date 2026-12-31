@@ -8,7 +8,7 @@ const router = createRouter({
 			path: "/",
 			name: "home",
 			component: HomeView,
-			meta: { title: "Home | joeysteel.com" },
+			meta: { title: "Joey Steel — Front End Software Engineer & Designer" },
 		},
 		{
 			path: "/about",
@@ -38,6 +38,14 @@ const router = createRouter({
 router.afterEach((to) => {
 	if (typeof document !== "undefined") {
 		document.title = to.meta?.title || "joeysteel.com";
+		let canonical = document.querySelector('link[rel="canonical"]');
+		if (!canonical) {
+			canonical = document.createElement("link");
+			canonical.setAttribute("rel", "canonical");
+			document.head.appendChild(canonical);
+		}
+		const canonicalPath = to.path === "/" ? "/" : to.path.replace(/\/+$/, "");
+		canonical.setAttribute("href", `https://joeysteel.com${canonicalPath}`);
 	}
 });
 
