@@ -2,8 +2,8 @@
 	<div class="more-content">
 		<p>
 			Beyond being a proud father, I'm a Ranger/Bard hybrid at heart. I spend much of my time as a
-			trail runner, ultramarathoner, and backcountry explorer. When I'm not on the trails, I’m
-			usually behind a drum kit, picking up a guitar, or diving into video games and immersive
+			trail runner, ultramarathoner, and backcountry explorer. When I'm not on the trails, I'm
+			usually behind a drum kit, picking up a guitar, playing video games, or getting lost in
 			fantasy lore like Harry Potter or Lord of the Rings.
 		</p>
 		<ul class="links-list">

@@ -14,7 +14,7 @@ describe("ProjectsView", () => {
 		expect(grid.exists()).toBe(true);
 
 		const cards = grid.findAll("article.project-card");
-		expect(cards.length).toBe(6);
+		expect(cards.length).toBe(8);
 
 		const titles = cards.map((card) =>
 			card.find("h2 a.project-link").text().replace(" (opens in a new tab)", "").trim(),
@@ -22,6 +22,8 @@ describe("ProjectsView", () => {
 		expect(titles).toEqual([
 			"SaveOHill.com",
 			"@steelmasterj/js-components",
+			"@steelmasterj/js-components-angular",
+			"@steelmasterj/js-components-react",
 			"This Portfolio Site",
 			"Old Portfolio",
 			"Poke Dragger",
@@ -41,7 +43,21 @@ describe("ProjectsView", () => {
 		expect(cards[1].find(".project-badge").exists()).toBe(true);
 		expect(cards[1].find("img").attributes("style")).toContain("object-position: top center");
 
-		cards.slice(2).forEach((card) => {
+		expect(cards[2].classes()).toContain("project-card--featured");
+		expect(cards[2].find("h2 a.project-link").attributes("href")).toBe(
+			"https://www.npmjs.com/package/@steelmasterj/js-components-angular",
+		);
+		expect(cards[2].find(".project-badge").exists()).toBe(true);
+		expect(cards[2].find("img").attributes("style")).toContain("object-position: top center");
+
+		expect(cards[3].classes()).toContain("project-card--featured");
+		expect(cards[3].find("h2 a.project-link").attributes("href")).toBe(
+			"https://www.npmjs.com/package/@steelmasterj/js-components-react",
+		);
+		expect(cards[3].find(".project-badge").exists()).toBe(true);
+		expect(cards[3].find("img").attributes("style")).toContain("object-position: top center");
+
+		cards.slice(4).forEach((card) => {
 			expect(card.classes()).not.toContain("project-card--featured");
 			expect(card.find(".project-badge").exists()).toBe(false);
 			expect(card.find("img").attributes("style")).toBeUndefined();

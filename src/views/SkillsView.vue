@@ -2,41 +2,76 @@
 	<div class="skills-container">
 		<h3>My Technical and Creative Skills</h3>
 
-		<section class="skill-category frontend-development">
-			<h4>Front-End Development</h4>
+		<section class="skill-category">
+			<h4>Languages</h4>
 			<ul class="skills-list">
-				<li>JavaScript</li>
-				<li>CSS</li>
-				<li>HTML</li>
+				<li>JavaScript (ES6+)</li>
 				<li>TypeScript</li>
-				<li>Vue.js</li>
-				<li>React</li>
-				<li>jQuery</li>
-				<li>Bootstrap</li>
+				<li>HTML5</li>
+				<li>CSS3</li>
+				<li>SASS/SCSS</li>
+				<li>Less</li>
+				<li>SQL</li>
+				<li>C#</li>
+				<li>Python</li>
 			</ul>
 		</section>
 
-		<section class="skill-category backend-fullstack">
-			<h4>Back-End &amp; Full-Stack</h4>
+		<section class="skill-category">
+			<h4>Frameworks &amp; Libraries</h4>
 			<ul class="skills-list">
-				<li>Node.js</li>
+				<li>Vue (2 &amp; 3)</li>
+				<li>React</li>
+				<li>Angular</li>
+				<li>Lit (Web Components)</li>
 				<li>Next.js</li>
 				<li>Gatsby</li>
-				<li>APIs/GraphQL</li>
+				<li>Node.js</li>
+				<li>Express</li>
 			</ul>
 		</section>
 
-		<section class="skill-category tools-and-versioning">
-			<h4>Tools &amp; Version Control</h4>
+		<section class="skill-category">
+			<h4>UI, Design &amp; Accessibility</h4>
 			<ul class="skills-list">
-				<li>Git</li>
-			</ul>
-		</section>
-
-		<section class="skill-category design-and-creative">
-			<h4>Design &amp; Creative</h4>
-			<ul class="skills-list">
+				<li>Tailwind CSS</li>
+				<li>Vuetify</li>
+				<li>Zero-Dependency UI Libraries</li>
+				<li>Design Systems</li>
+				<li>Storybook</li>
+				<li>WCAG / Section 508</li>
+				<li>Vector SVG</li>
 				<li>Adobe CC</li>
+			</ul>
+		</section>
+
+		<section class="skill-category">
+			<h4>Testing &amp; Tools</h4>
+			<ul class="skills-list">
+				<li>Jest</li>
+				<li>Vitest</li>
+				<li>Cypress</li>
+				<li>Playwright</li>
+				<li>axe DevTools</li>
+				<li>Storybook</li>
+				<li>Vite</li>
+				<li>Webpack</li>
+				<li>npm</li>
+				<li>Git</li>
+				<li>CI/CD</li>
+				<li>Netlify</li>
+			</ul>
+		</section>
+
+		<section class="skill-category">
+			<h4>AI &amp; Agentic Workflows</h4>
+			<ul class="skills-list">
+				<li>Local LLMs (LM Studio)</li>
+				<li>RAG Architecture</li>
+				<li>AI Plugin Libraries (Skills, Agents, Hooks)</li>
+				<li>Automated Error-Triage Pipelines</li>
+				<li>GitHub Copilot CLI</li>
+				<li>Pi Agent Harness</li>
 			</ul>
 		</section>
 	</div>
@@ -48,12 +83,37 @@
 	font-size: clamp(1.25rem, 3.5vw, 1.75rem);
 }
 
+.skill-category {
+	margin-bottom: 1.5rem;
+}
+
+.skill-category:last-child {
+	margin-bottom: 0;
+}
+
 .skill-category h4 {
-	font-size: clamp(1.1rem, 3vw, 1.4rem);
-	margin-bottom: 0.5rem;
+	font-size: clamp(1.05rem, 2.75vw, 1.3rem);
+	margin: 0 0 0.65rem 0;
 }
 
 .skills-list {
-	margin-top: 0;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.skills-list li {
+	background-color: var(--surface-dark-elevated);
+	border: 1px solid var(--border-dark);
+	border-radius: 0.35rem;
+	padding: 0.3rem 0.65rem;
+	font-size: clamp(0.875rem, 2vw, 1rem);
+	color: var(--text-lighter);
+	line-height: 1.35;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 }
 </style>

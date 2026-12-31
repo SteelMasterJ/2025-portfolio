@@ -1,7 +1,7 @@
 <template>
 	<header class="about-page-top">
 		<h1>joey steel</h1>
-		<h2>front end web developer</h2>
+		<h2>front end software engineer &amp; designer</h2>
 	</header>
 	<NavSlider
 		v-model="activeComponentID"

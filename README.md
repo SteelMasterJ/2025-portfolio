@@ -4,7 +4,7 @@ Welcome to my 2025 Portfolio! (yes, it is no longer 2025 but this was the name I
 
 ## 📸 Screenshot
 
-![Portfolio Screenshot](./src/assets/portfolio.png)
+![Portfolio Screenshot](./src/assets/portfolio.jpg)
 
 ## 🛠️ Tech Stack
 

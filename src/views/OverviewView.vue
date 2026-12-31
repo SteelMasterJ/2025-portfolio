@@ -1,23 +1,19 @@
 <template>
 	<div class="overview-content">
 		<p>
-			Based out of Charlottesville, VA, and specializing in Vue.js. I've been working full time in
-			web development for {{ yearsSince2020 }}+ years.
+			I'm a front end software engineer based in Charlottesville, VA (open to remote and hybrid
+			work), with {{ yearsSince2020 }}+ years building production web apps.
 		</p>
 		<p>
-			I've collected a wide number of different skills and have an appreciation for how they all
-			come together to create a polished product. In a world of AI driven development you need
-			someone who understands JavaScript, HTML, CSS, and Vue.js from the ground up. My professional
-			journey has given me a deep understanding of the full web development lifecycle, from initial
-			concept to deployment and maintenance. I've honed my skills in Node.js, building robust,
-			scalable server-side applications. My experience includes creating high-performance APIs and
-			microservices. I'm also adept at using TypeScript to add static typing to my codebase, which
-			has significantly improved the reliability and maintainability of the projects I've worked on.
+			Day to day, I work across Vue (2 and 3), TypeScript, Lit Web Components, and Node.js—focusing
+			on frontend architecture, design systems, WCAG / Section 508 accessibility, and automated
+			testing. Lately, I've also been building local-LLM workflows, RAG tools, and reusable AI agent
+			plugin libraries.
 		</p>
 		<p>
-			Furthermore, I have a passion for Node package development, having created and published
-			several packages that are used in various projects, streamlining common tasks and promoting
-			code reuse.
+			AI coding tools are great, but they still work best when someone on the keyboard knows HTML,
+			CSS, JavaScript, and accessibility from the ground up. I like shipping clean, lightweight
+			code—and publishing small, zero-dependency packages on npm when a pattern is worth reusing.
 		</p>
 	</div>
 </template>
