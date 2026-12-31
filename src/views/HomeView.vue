@@ -28,8 +28,8 @@
 	</header>
 	<section class="lower-home">
 		<p>
-			I am a web developer, designer, and artist who is passionate about creative solutions that
-			empower all.
+			Front end software engineer, UX/UI designer, and artist based in Charlottesville, VA. I build
+			accessible web apps, component libraries, and practical AI workflows.
 		</p>
 	</section>
 </template>

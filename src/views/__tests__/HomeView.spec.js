@@ -28,6 +28,8 @@ describe("HomeView", () => {
 		expect(portrait.attributes("width")).toBe("896");
 		expect(portrait.attributes("height")).toBe("1195");
 
-		expect(wrapper.find(".lower-home p").text()).toContain("web developer, designer, and artist");
+		expect(wrapper.find(".lower-home p").text()).toContain(
+			"Front end software engineer, UX/UI designer, and artist",
+		);
 	});
 });

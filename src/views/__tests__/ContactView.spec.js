@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import ContactView from "../ContactView.vue";
+import { PROFILE_LINKS } from "../../data/links";
 
 describe("ContactView", () => {
 	it("uses semantic list, valid production contact links, inline icons, and proper heading hierarchy", () => {
@@ -36,8 +37,12 @@ describe("ContactView", () => {
 		});
 
 		const linkedinLink = wrapper.find('a[href*="linkedin.com"]');
-		expect(linkedinLink.attributes("href")).toBe(
-			"https://www.linkedin.com/in/joseph-steel-6271a955/",
-		);
+		expect(linkedinLink.attributes("href")).toBe(PROFILE_LINKS.linkedin);
+
+		const resumeLink = wrapper.find('a[href*="docs.google.com"]');
+		expect(resumeLink.attributes("href")).toBe(PROFILE_LINKS.resume);
+
+		const githubLink = wrapper.find('a[href*="github.com"]');
+		expect(githubLink.attributes("href")).toBe(PROFILE_LINKS.github);
 	});
 });

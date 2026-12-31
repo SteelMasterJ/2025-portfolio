@@ -1,5 +1,8 @@
 <template>
-	<PageHero title="Contact" subtitle="A few links and ways to get in touch" />
+	<PageHero
+		title="Contact"
+		subtitle="Charlottesville, VA (Remote / Hybrid) — a few links and ways to get in touch"
+	/>
 
 	<ul class="contact-grid">
 		<li v-for="contact in contacts" :key="contact.id">
@@ -44,41 +47,42 @@
 import { ref } from "vue";
 import ExternalLinkIcon from "../components/ExternalLinkIcon.vue";
 import PageHero from "../components/PageHero.vue";
+import { PROFILE_LINKS } from "../data/links";
 
 const contacts = ref([
 	{
 		id: 0,
 		title: "Resume",
 		subtitle: "View my resume",
-		link: "https://docs.google.com/document/d/1WwGzPfILkZxpMS_i6ASmZxlvf38ktxyn0_KKynkxZfU/edit?usp=sharing",
+		link: PROFILE_LINKS.resume,
 		external: true,
 	},
 	{
 		id: 1,
 		title: "Email",
 		subtitle: "Reach out via email",
-		link: "mailto:joseph.steel.iv@gmail.com",
+		link: PROFILE_LINKS.email,
 		external: false,
 	},
 	{
 		id: 2,
 		title: "LinkedIn",
 		subtitle: "Connect with me professionally",
-		link: "https://www.linkedin.com/in/joseph-steel-6271a955/",
+		link: PROFILE_LINKS.linkedin,
 		external: true,
 	},
 	{
 		id: 3,
 		title: "GitHub",
 		subtitle: "Check out my repositories",
-		link: "https://github.com/SteelMasterJ",
+		link: PROFILE_LINKS.github,
 		external: true,
 	},
 	{
 		id: 4,
 		title: "Spotify",
 		subtitle: "My band slow fix on Spotify",
-		link: "https://open.spotify.com/artist/4cncWMR1Es6HRLdr2rSW9e",
+		link: PROFILE_LINKS.spotify,
 		external: true,
 	},
 ]);

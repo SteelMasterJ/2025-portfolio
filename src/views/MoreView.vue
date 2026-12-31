@@ -2,8 +2,8 @@
 	<div class="more-content">
 		<p>
 			Beyond being a proud father, I'm a Ranger/Bard hybrid at heart. I spend much of my time as a
-			trail runner, ultramarathoner, and backcountry explorer. When I'm not on the trails, I’m
-			usually behind a drum kit, picking up a guitar, or diving into video games and immersive
+			trail runner, ultramarathoner, and backcountry explorer. When I'm not on the trails, I'm
+			usually behind a drum kit, picking up a guitar, playing video games, or getting lost in
 			fantasy lore like Harry Potter or Lord of the Rings.
 		</p>
 		<ul class="links-list">
@@ -18,11 +18,7 @@
 				</a>
 			</li>
 			<li>
-				<a
-					href="https://open.spotify.com/artist/4cncWMR1Es6HRLdr2rSW9e"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
+				<a :href="PROFILE_LINKS.spotify" target="_blank" rel="noopener noreferrer">
 					<span>my band slow fix on spotify<span class="sr-only"> (opens in a new tab)</span></span>
 					<ExternalLinkIcon :size="18" />
 				</a>
@@ -33,6 +29,7 @@
 
 <script setup>
 import ExternalLinkIcon from "../components/ExternalLinkIcon.vue";
+import { PROFILE_LINKS } from "../data/links";
 </script>
 
 <style scoped>
