@@ -13,7 +13,7 @@
 						alt=""
 						:width="project.width"
 						:height="project.height"
-						:style="project.imagePosition ? { objectPosition: project.imagePosition } : undefined"
+						:style="getImageStyle(project)"
 						:loading="index === 0 ? 'eager' : 'lazy'"
 						decoding="async"
 					/>
@@ -50,6 +50,14 @@ import PageHero from "../components/PageHero.vue";
 
 const getImageUrl = (name) => {
 	return new URL(`../assets/${name}`, import.meta.url).href;
+};
+
+const getImageStyle = (project) => {
+	const style = {};
+	if (project.imagePosition) style.objectPosition = project.imagePosition;
+	if (project.imageFit) style.objectFit = project.imageFit;
+	if (project.imageBg) style.backgroundColor = project.imageBg;
+	return Object.keys(style).length > 0 ? style : undefined;
 };
 
 const projects = ref([
@@ -135,6 +143,29 @@ const projects = ref([
 		height: 594,
 	},
 	{
+		id: "graham-stock-number-v2",
+		title: "Graham Stock Number V2",
+		description:
+			"Single-page Benjamin Graham Number stock valuation analyzer built with Next.js, React 19, TypeScript, and @steelmasterj/js-components-react. Features live Yahoo Finance lookups, 3-state valuation verdicts, a visual price benchmark bar, localStorage history, and light/dark themes.",
+		tech: [
+			"Next.js",
+			"React 19",
+			"TypeScript",
+			"@steelmasterj/js-components-react",
+			"Vanilla CSS",
+			"Yahoo Finance API",
+			"Vitest",
+			"WCAG 2.1 AA",
+		],
+		link: "https://graham-stock-number-v2.netlify.app/",
+		image: getImageUrl("graham-stock-number-v2.svg"),
+		imagePosition: "center",
+		imageFit: "contain",
+		imageBg: "#0d131a",
+		width: 960,
+		height: 594,
+	},
+	{
 		id: "this-portfolio",
 		title: "This Portfolio Site",
 		description:
@@ -185,16 +216,6 @@ const projects = ref([
 		image: getImageUrl("pokedragger.png"),
 		width: 767,
 		height: 625,
-	},
-	{
-		id: "stock-number",
-		title: "Stock Number",
-		description: "Lightweight React app for looking up and tracking stock ticker numbers.",
-		tech: ["React", "Bootstrap", "Node.js", "Axios", "Jest", "CSS", "HTML"],
-		link: "https://agitated-einstein-65437c.netlify.app/",
-		image: getImageUrl("stocknumber.png"),
-		width: 1150,
-		height: 749,
 	},
 ]);
 </script>

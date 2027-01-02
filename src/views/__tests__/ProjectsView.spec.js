@@ -24,12 +24,13 @@ describe("ProjectsView", () => {
 			"@steelmasterj/js-components",
 			"@steelmasterj/js-components-angular",
 			"@steelmasterj/js-components-react",
+			"Graham Stock Number V2",
 			"This Portfolio Site",
 			"Old Portfolio",
 			"Poke Dragger",
-			"Stock Number",
 		]);
 		expect(titles).not.toContain("Shopping Cart App");
+		expect(titles).not.toContain("Stock Number");
 
 		expect(cards[0].classes()).toContain("project-card--featured");
 		expect(cards[0].find("h2 a.project-link").attributes("href")).toBe("https://saveohill.com/");
@@ -57,13 +58,18 @@ describe("ProjectsView", () => {
 		expect(cards[3].find(".project-badge").exists()).toBe(true);
 		expect(cards[3].find("img").attributes("style")).toContain("object-position: top center");
 
-		const featuredImages = cards.slice(0, 4).map((card) => card.find("img").attributes("src"));
-		expect(new Set(featuredImages).size).toBe(4);
+		expect(cards[4].find("h2 a.project-link").attributes("href")).toBe(
+			"https://graham-stock-number-v2.netlify.app/",
+		);
+		expect(cards[4].find("img").attributes("src")).toContain("graham-stock-number-v2.svg");
+		expect(cards[4].find("img").attributes("style")).toContain("object-fit: contain");
+
+		const allImages = cards.map((card) => card.find("img").attributes("src"));
+		expect(new Set(allImages).size).toBe(cards.length);
 
 		cards.slice(4).forEach((card) => {
 			expect(card.classes()).not.toContain("project-card--featured");
 			expect(card.find(".project-badge").exists()).toBe(false);
-			expect(card.find("img").attributes("style")).toBeUndefined();
 		});
 
 		cards.forEach((card, index) => {
