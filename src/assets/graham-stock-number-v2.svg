@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="594" viewBox="0 0 960 594" fill="none">
+  <defs>
+    <linearGradient id="graham-bg" x1="0" y1="0" x2="960" y2="594" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d131a" />
+      <stop offset="55%" stop-color="#111d29" />
+      <stop offset="100%" stop-color="#12161b" />
+    </linearGradient>
+    <clipPath id="browser-clip">
+      <rect x="36" y="28" width="888" height="538" rx="16" />
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="594" fill="url(#graham-bg)" />
+
+  <!-- Subtle background grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 99H960M0 198H960M0 297H960M0 396H960M0 495H960" />
+    <path d="M160 0V594M320 0V594M480 0V594M640 0V594M800 0V594" />
+  </g>
+
+  <!-- Browser Window -->
+  <g clip-path="url(#browser-clip)">
+    <rect x="36" y="28" width="888" height="538" fill="#12161b" />
+
+    <!-- Browser Chrome -->
+    <rect x="36" y="28" width="888" height="42" fill="#1b2128" />
+    <line x1="36" y1="70" x2="924" y2="70" stroke="#313b47" stroke-width="1" />
+    <circle cx="64" cy="49" r="6" fill="#ff5f56" />
+    <circle cx="84" cy="49" r="6" fill="#ffbd2e" />
+    <circle cx="104" cy="49" r="6" fill="#27c93f" />
+
+    <rect x="132" y="37" width="388" height="24" rx="12" fill="#12161b" stroke="#313b47" stroke-width="1" />
+    <text x="148" y="53" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="500">graham-stock-number-v2.netlify.app/?ticker=AFL</text>
+
+    <text x="904" y="53" text-anchor="end" fill="#6ec2e4" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Next.js · @steelmasterj/js-components-react</text>
+
+    <!-- Left Session Sidebar -->
+    <rect x="36" y="70" width="228" height="496" fill="#1b2128" />
+    <line x1="264" y1="70" x2="264" y2="566" stroke="#313b47" stroke-width="1" />
+
+    <!-- Sidebar Header -->
+    <text x="54" y="99" fill="#edf2f7" font-family="Georgia, Times New Roman, serif" font-size="16.5" font-weight="700">Graham Stock Number</text>
+    <text x="54" y="117" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Defensive Value Analysis</text>
+    <line x1="36" y1="132" x2="264" y2="132" stroke="#313b47" stroke-width="1" />
+
+    <!-- Recent Stocks Section -->
+    <text x="54" y="157" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">RECENT STOCKS</text>
+    <rect x="220" y="143" width="26" height="19" rx="9.5" fill="#162e3a" />
+    <text x="233" y="156" text-anchor="middle" fill="#6ec2e4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">3</text>
+
+    <!-- New Ticker Lookup Button -->
+    <rect x="54" y="172" width="192" height="32" rx="7" fill="#1d6f90" />
+    <text x="150" y="192" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">New Ticker Lookup</text>
+
+    <!-- Saved Stock 1 (Active) -->
+    <rect x="54" y="216" width="192" height="58" rx="8" fill="#162e3a" stroke="#6ec2e4" stroke-width="1.5" />
+    <text x="66" y="238" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">AFL</text>
+    <rect x="184" y="223" width="52" height="20" rx="10" fill="#142f1e" stroke="#2f854b" stroke-width="1" />
+    <text x="210" y="237" text-anchor="middle" fill="#bdf0cb" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+13%</text>
+    <text x="66" y="259" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Aflac Inc. · $82.40</text>
+
+    <!-- Saved Stock 2 -->
+    <rect x="54" y="284" width="192" height="58" rx="8" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="66" y="306" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">JNJ</text>
+    <rect x="188" y="291" width="48" height="20" rx="10" fill="#152c38" stroke="#347b99" stroke-width="1" />
+    <text x="212" y="305" text-anchor="middle" fill="#c7eaf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Fair</text>
+    <text x="66" y="327" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Johnson &amp; Johnson · $154.20</text>
+
+    <!-- Saved Stock 3 -->
+    <rect x="54" y="352" width="192" height="58" rx="8" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="66" y="374" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">AAPL</text>
+    <rect x="184" y="359" width="52" height="20" rx="10" fill="#362211" stroke="#b86a1f" stroke-width="1" />
+    <text x="210" y="373" text-anchor="middle" fill="#ffd9b3" font-family="system-ui, sans-serif" font-size="11" font-weight="700">-62%</text>
+    <text x="66" y="395" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Apple Inc. · $228.50</text>
+
+    <!-- Sidebar Footer -->
+    <rect x="36" y="506" width="228" height="60" fill="#222932" />
+    <line x1="36" y1="506" x2="264" y2="506" stroke="#313b47" stroke-width="1" />
+    <rect x="54" y="521" width="91" height="30" rx="6" fill="#1b2128" stroke="#4b5868" stroke-width="1" />
+    <text x="99.5" y="540" text-anchor="middle" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Light</text>
+    <rect x="155" y="521" width="91" height="30" rx="6" fill="#1b2128" stroke="#4b5868" stroke-width="1" />
+    <text x="200.5" y="540" text-anchor="middle" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">About</text>
+
+    <!-- Main Workspace Header / Step Strip -->
+    <circle cx="298" cy="98" r="10" fill="#142f1e" stroke="#2f854b" stroke-width="1.2" />
+    <text x="298" y="102" text-anchor="middle" fill="#bdf0cb" font-family="system-ui, sans-serif" font-size="11" font-weight="700">✓</text>
+    <text x="315" y="102" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Enter Ticker</text>
+    <text x="394" y="102" fill="#4b5868" font-family="system-ui, sans-serif" font-size="13">/</text>
+    <circle cx="416" cy="98" r="10" fill="#1d6f90" />
+    <text x="416" y="102" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
+    <text x="433" y="102" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">Stock Profile (AFL)</text>
+
+    <rect x="752" y="85" width="74" height="26" rx="6" fill="#1b2128" stroke="#4b5868" stroke-width="1" />
+    <text x="789" y="102" text-anchor="middle" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Refresh</text>
+    <rect x="834" y="85" width="70" height="26" rx="6" fill="#162e3a" stroke="#347b99" stroke-width="1" />
+    <text x="869" y="102" text-anchor="middle" fill="#c7eaf8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Finviz ↗</text>
+
+    <!-- Panel 1: Valuation Hero -->
+    <rect x="286" y="122" width="618" height="314" rx="10" fill="#1b2128" stroke="#313b47" stroke-width="1.2" />
+
+    <!-- Ticker & Metadata Pills -->
+    <rect x="306" y="138" width="46" height="22" rx="5" fill="#162e3a" />
+    <text x="329" y="153" text-anchor="middle" fill="#6ec2e4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">AFL</text>
+
+    <rect x="360" y="138" width="52" height="22" rx="11" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="386" y="153" text-anchor="middle" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11">NYSE</text>
+
+    <rect x="420" y="138" width="124" height="22" rx="11" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="482" y="153" text-anchor="middle" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11">Financial Services</text>
+
+    <!-- Company Title -->
+    <text x="306" y="193" fill="#edf2f7" font-family="Georgia, Times New Roman, serif" font-size="27" font-weight="700">Aflac Incorporated</text>
+
+    <!-- Valuation Stat Grid -->
+    <rect x="306" y="208" width="184" height="68" rx="8" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="320" y="229" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.5">CURRENT PRICE</text>
+    <text x="320" y="261" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">$82.40</text>
+
+    <rect x="503" y="208" width="184" height="68" rx="8" fill="#162e3a" stroke="#6ec2e4" stroke-width="1.5" />
+    <text x="517" y="229" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.5">GRAHAM NUMBER</text>
+    <text x="517" y="261" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">$93.47</text>
+
+    <rect x="700" y="208" width="184" height="68" rx="8" fill="#222932" stroke="#313b47" stroke-width="1" />
+    <text x="714" y="229" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.5">IMPLIED UPSIDE</text>
+    <text x="714" y="261" fill="#bdf0cb" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">+13.4%</text>
+
+    <!-- Verdict Banner -->
+    <rect x="306" y="290" width="578" height="54" rx="8" fill="#142f1e" stroke="#2f854b" stroke-width="1.2" />
+    <circle cx="328" cy="317" r="10" fill="#2f854b" />
+    <text x="328" y="321" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">✓</text>
+    <text x="348" y="313" fill="#bdf0cb" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">Undervalued</text>
+    <text x="348" y="331" fill="#bdf0cb" fill-opacity="0.9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Trading 13.4% below its defensive Graham Number of $93.47.</text>
+
+    <!-- Price Benchmark Scale -->
+    <line x1="306" y1="358" x2="884" y2="358" stroke="#313b47" stroke-width="1" />
+    <text x="306" y="376" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">PRICE BENCHMARK SCALE</text>
+    <text x="884" y="376" text-anchor="end" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11">$79.00 – $101.00</text>
+
+    <rect x="306" y="391" width="578" height="8" rx="4" fill="#313b47" />
+    <rect x="395" y="391" width="291" height="8" rx="4" fill="#6ec2e4" fill-opacity="0.4" />
+    <circle cx="395" cy="395" r="7" fill="#edf2f7" stroke="#1b2128" stroke-width="2.5" />
+    <circle cx="686" cy="395" r="7" fill="#48bb78" stroke="#1b2128" stroke-width="2.5" />
+    <circle cx="805" cy="395" r="7" fill="#6ec2e4" stroke="#1b2128" stroke-width="2.5" />
+
+    <!-- Legend -->
+    <circle cx="312" cy="419" r="4.5" fill="#edf2f7" />
+    <text x="323" y="423" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11.5">Current Price: <tspan fill="#edf2f7" font-weight="700">$82.40</tspan></text>
+
+    <circle cx="496" cy="419" r="4.5" fill="#48bb78" />
+    <text x="507" y="423" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11.5">Graham Number: <tspan fill="#edf2f7" font-weight="700">$93.47</tspan></text>
+
+    <circle cx="696" cy="419" r="4.5" fill="#6ec2e4" />
+    <text x="707" y="423" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11.5">Analyst Target: <tspan fill="#edf2f7" font-weight="700">$98.00</tspan></text>
+
+    <!-- Panel 2: Fundamentals Table Preview -->
+    <rect x="286" y="448" width="618" height="106" rx="10" fill="#1b2128" stroke="#313b47" stroke-width="1.2" />
+    <text x="306" y="474" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="700">Fundamentals &amp; Company Overview</text>
+    <line x1="286" y1="486" x2="904" y2="486" stroke="#313b47" stroke-width="1" />
+
+    <rect x="306" y="496" width="578" height="24" rx="4" fill="#222932" />
+    <text x="318" y="512" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Diluted EPS (TTM)</text>
+    <text x="598" y="512" text-anchor="end" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">$6.83</text>
+    <text x="626" y="512" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11.5">Trailing twelve months</text>
+
+    <text x="318" y="540" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Book Value Per Share (BVPS)</text>
+    <text x="598" y="540" text-anchor="end" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">$56.85</text>
+    <text x="626" y="540" fill="#a6b4c2" font-family="system-ui, sans-serif" font-size="11.5">Healthy (positive)</text>
+  </g>
+
+  <!-- Browser Outer Border -->
+  <rect x="36" y="28" width="888" height="538" rx="16" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" />
+</svg>
