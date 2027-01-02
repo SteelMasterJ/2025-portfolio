@@ -13,7 +13,7 @@
 						alt=""
 						:width="project.width"
 						:height="project.height"
-						:style="project.imagePosition ? { objectPosition: project.imagePosition } : undefined"
+						:style="getImageStyle(project)"
 						:loading="index === 0 ? 'eager' : 'lazy'"
 						decoding="async"
 					/>
@@ -50,6 +50,14 @@ import PageHero from "../components/PageHero.vue";
 
 const getImageUrl = (name) => {
 	return new URL(`../assets/${name}`, import.meta.url).href;
+};
+
+const getImageStyle = (project) => {
+	const style = {};
+	if (project.imagePosition) style.objectPosition = project.imagePosition;
+	if (project.imageFit) style.objectFit = project.imageFit;
+	if (project.imageBg) style.backgroundColor = project.imageBg;
+	return Object.keys(style).length > 0 ? style : undefined;
 };
 
 const projects = ref([
@@ -151,6 +159,9 @@ const projects = ref([
 		],
 		link: "https://graham-stock-number-v2.netlify.app/",
 		image: getImageUrl("graham-stock-number-v2.svg"),
+		imagePosition: "center",
+		imageFit: "contain",
+		imageBg: "#0d131a",
 		width: 960,
 		height: 594,
 	},

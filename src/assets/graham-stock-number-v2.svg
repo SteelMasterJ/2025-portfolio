@@ -84,11 +84,11 @@
     <!-- Main Workspace Header / Step Strip -->
     <circle cx="298" cy="98" r="10" fill="#142f1e" stroke="#2f854b" stroke-width="1.2" />
     <text x="298" y="102" text-anchor="middle" fill="#bdf0cb" font-family="system-ui, sans-serif" font-size="11" font-weight="700">✓</text>
-    <text x="315" y="102" fill="#a6b4c2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Enter Ticker</text>
-    <text x="394" y="102" fill="#4b5868" font-family="system-ui, sans-serif" font-size="13">/</text>
-    <circle cx="416" cy="98" r="10" fill="#1d6f90" />
-    <text x="416" y="102" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
-    <text x="433" y="102" fill="#edf2f7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">Stock Profile (AFL)</text>
+    <text x="315" y="102" fill="#a6b4c2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Enter Ticker</text>
+    <text x="404" y="102" fill="#4b5868" font-family="system-ui, sans-serif" font-size="13">/</text>
+    <circle cx="426" cy="98" r="10" fill="#1d6f90" />
+    <text x="426" y="102" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
+    <text x="443" y="102" fill="#edf2f7" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Stock Profile (AFL)</text>
 
     <rect x="752" y="85" width="74" height="26" rx="6" fill="#1b2128" stroke="#4b5868" stroke-width="1" />
     <text x="789" y="102" text-anchor="middle" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Refresh</text>
@@ -129,7 +129,7 @@
     <circle cx="328" cy="317" r="10" fill="#2f854b" />
     <text x="328" y="321" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">✓</text>
     <text x="348" y="313" fill="#bdf0cb" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">Undervalued</text>
-    <text x="348" y="331" fill="#bdf0cb" fill-opacity="0.9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Trading 13.4% below its defensive Graham Number of $93.47.</text>
+    <text x="348" y="331" fill="#bdf0cb" fill-opacity="0.9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">+13.4% implied upside to its defensive Graham Number of $93.47.</text>
 
     <!-- Price Benchmark Scale -->
     <line x1="306" y1="358" x2="884" y2="358" stroke="#313b47" stroke-width="1" />

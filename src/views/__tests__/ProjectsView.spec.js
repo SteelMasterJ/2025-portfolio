@@ -61,14 +61,15 @@ describe("ProjectsView", () => {
 		expect(cards[4].find("h2 a.project-link").attributes("href")).toBe(
 			"https://graham-stock-number-v2.netlify.app/",
 		);
+		expect(cards[4].find("img").attributes("src")).toContain("graham-stock-number-v2.svg");
+		expect(cards[4].find("img").attributes("style")).toContain("object-fit: contain");
 
-		const featuredImages = cards.slice(0, 4).map((card) => card.find("img").attributes("src"));
-		expect(new Set(featuredImages).size).toBe(4);
+		const allImages = cards.map((card) => card.find("img").attributes("src"));
+		expect(new Set(allImages).size).toBe(cards.length);
 
 		cards.slice(4).forEach((card) => {
 			expect(card.classes()).not.toContain("project-card--featured");
 			expect(card.find(".project-badge").exists()).toBe(false);
-			expect(card.find("img").attributes("style")).toBeUndefined();
 		});
 
 		cards.forEach((card, index) => {
